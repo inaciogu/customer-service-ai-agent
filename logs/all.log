@@ -1,0 +1,1352 @@
+2025-06-17 18:00:31:031 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 18:00:31:031 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 18:00:31:031 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 18:00:31:031 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 18:00:32:032 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 18:00:32:032 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 18:00:32:032 [32minfo[39m: [32mWhatsApp webhook URL: http://your-domain.com/api/webhook[39m
+2025-06-17 18:00:32:032 [32minfo[39m: [32mKnowledge base API URL: http://your-domain.com/api/knowledge[39m
+2025-06-17 18:00:32:032 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:11:22:1122 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:11:22:1122 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:11:22:1122 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:11:22:1122 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:11:22:1122 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:11:22:1122 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:11:22:1122 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:15:41:1541 [33mwarn[39m: [33mInvalid API key attempt: super...[39m
+2025-06-17 21:15:45:1545 [33mwarn[39m: [33mInvalid API key attempt: super...[39m
+2025-06-17 21:16:01:161 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:16:01:161 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:16:02:162 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:16:02:162 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:16:02:162 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:16:02:162 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:16:02:162 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:16:24:1624 [31merror[39m: [31mError adding knowledge document: Cannot destructure property 'title' of 'req.body' as it is undefined.[39m
+2025-06-17 21:20:11:2011 [31merror[39m: [31mError adding document to knowledge base: A call to https://api.pinecone.io/indexes/your_pinecone_index returned HTTP status 404.[39m
+2025-06-17 21:20:11:2011 [31merror[39m: [31mError adding knowledge document: A call to https://api.pinecone.io/indexes/your_pinecone_index returned HTTP status 404.[39m
+2025-06-17 21:20:42:2042 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:20:42:2042 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:20:42:2042 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:20:42:2042 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:20:43:2043 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:20:43:2043 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:20:43:2043 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:20:50:2050 [31merror[39m: [31mError adding document to knowledge base: Vector dimension 1536 does not match the dimension of the index 512[39m
+2025-06-17 21:20:50:2050 [31merror[39m: [31mError adding knowledge document: Vector dimension 1536 does not match the dimension of the index 512[39m
+2025-06-17 21:21:58:2158 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:21:58:2158 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:21:59:2159 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:21:59:2159 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:21:59:2159 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:21:59:2159 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:21:59:2159 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:24:39:2439 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:24:39:2439 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:24:39:2439 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:24:39:2439 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:24:39:2439 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:24:39:2439 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:24:39:2439 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:24:42:2442 [32minfo[39m: [32mAdded document to knowledge base: business general info (doc-1750206279920-q4t02nc)[39m
+2025-06-17 21:26:23:2623 [32minfo[39m: [32mKnowledge base query "oi com quem eu falo?..." returned 0 results[39m
+2025-06-17 21:26:56:2656 [32minfo[39m: [32mKnowledge base query "é do consultorio armando golpe..." returned 0 results[39m
+2025-06-17 21:26:57:2657 [32minfo[39m: [32mAI suggested function call: search_knowledge_base[39m
+2025-06-17 21:26:58:2658 [32minfo[39m: [32mKnowledge base query "consultorio armando golpes..." returned 0 results[39m
+2025-06-17 21:26:59:2659 [32minfo[39m: [32mKnowledge base query "é do consultorio armando golpe..." returned 0 results[39m
+2025-06-17 21:27:41:2741 [32minfo[39m: [32mKnowledge base query "gostaria de saber qual o horar..." returned 0 results[39m
+2025-06-17 21:27:42:2742 [32minfo[39m: [32mAI suggested function call: search_knowledge_base[39m
+2025-06-17 21:27:43:2743 [32minfo[39m: [32mKnowledge base query "hours..." returned 0 results[39m
+2025-06-17 21:27:43:2743 [32minfo[39m: [32mKnowledge base query "gostaria de saber qual o horar..." returned 0 results[39m
+2025-06-17 21:29:57:2957 [32minfo[39m: [32mKnowledge base query "é do Consultorio dentao?..." returned 0 results[39m
+2025-06-17 21:30:21:3021 [32minfo[39m: [32mKnowledge base query "Consultorio..." returned 0 results[39m
+2025-06-17 21:32:37:3237 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:32:37:3237 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:32:37:3237 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:32:37:3237 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:32:38:3238 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:32:38:3238 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:32:38:3238 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:33:12:3312 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:33:12:3312 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:33:12:3312 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:33:12:3312 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:33:12:3312 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:33:12:3312 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:33:12:3312 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:34:34:3434 [32minfo[39m: [32mKnowledge base query "Ola, bom dia! gostaria de sabe..." returned 0 results[39m
+2025-06-17 21:34:34:3434 [32minfo[39m: [32mAI suggested function call: search_knowledge_base[39m
+2025-06-17 21:34:37:3437 [32minfo[39m: [32mKnowledge base query "horario de funcionamento do Co..." returned 0 results[39m
+2025-06-17 21:34:38:3438 [32minfo[39m: [32mKnowledge base query "Ola, bom dia! gostaria de sabe..." returned 0 results[39m
+2025-06-17 21:34:39:3439 [32minfo[39m: [32mAI suggested function call: search_knowledge_base[39m
+2025-06-17 21:34:40:3440 [32minfo[39m: [32mKnowledge base query "horario de funcionamento..." returned 0 results[39m
+2025-06-17 21:34:40:3440 [32minfo[39m: [32mKnowledge base query "Ola, bom dia! gostaria de sabe..." returned 0 results[39m
+2025-06-17 21:39:47:3947 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:39:47:3947 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:39:47:3947 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:39:47:3947 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:39:47:3947 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:39:47:3947 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:39:47:3947 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:40:01:401 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:40:01:401 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:40:01:401 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:40:01:401 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:40:01:401 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:40:01:401 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:40:01:401 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:40:15:4015 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:40:15:4015 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:40:15:4015 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:40:15:4015 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:40:15:4015 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:40:15:4015 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:40:15:4015 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:40:29:4029 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:40:29:4029 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:40:29:4029 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:40:29:4029 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:40:30:4030 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:40:30:4030 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:40:30:4030 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:40:43:4043 [32minfo[39m: [32mKnowledge base query "Ola, bom dia! gostaria de sabe..." returned 1 results[39m
+2025-06-17 21:40:44:4044 [32minfo[39m: [32mAI suggested function call: search_knowledge_base[39m
+2025-06-17 21:40:44:4044 [32minfo[39m: [32mKnowledge base query "horario de funcionamento..." returned 1 results[39m
+2025-06-17 21:40:45:4045 [32minfo[39m: [32mKnowledge base query "Ola, bom dia! gostaria de sabe..." returned 1 results[39m
+2025-06-17 21:41:26:4126 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:41:26:4126 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:41:26:4126 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:41:26:4126 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:41:26:4126 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:41:26:4126 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:41:26:4126 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:41:37:4137 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:41:37:4137 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:41:37:4137 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:41:37:4137 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:41:37:4137 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:41:37:4137 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:41:37:4137 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:41:43:4143 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:41:43:4143 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:41:43:4143 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:41:43:4143 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:41:43:4143 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:41:43:4143 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:41:43:4143 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:42:20:4220 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:42:20:4220 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:42:20:4220 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:42:20:4220 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:42:20:4220 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:42:20:4220 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:42:20:4220 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:43:01:431 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:43:01:431 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:43:01:431 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:43:01:431 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:43:01:431 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:43:01:431 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:43:01:431 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:43:21:4321 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:43:21:4321 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:43:21:4321 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:43:21:4321 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:43:21:4321 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:43:21:4321 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:43:21:4321 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 21:43:24:4324 [32minfo[39m: [32mKnowledge base query "Ola, bom dia! gostaria de sabe..." returned 1 results[39m
+2025-06-17 21:46:04:464 [32minfo[39m: [32mAdded document to knowledge base: services (doc-1750207562462-pkps2pf)[39m
+2025-06-17 21:46:16:4616 [32minfo[39m: [32mKnowledge base query "voces fazem clareamento?..." returned 1 results[39m
+2025-06-17 21:46:32:4632 [32minfo[39m: [32mKnowledge base query "gostaria de agendar um claream..." returned 1 results[39m
+2025-06-17 21:47:15:4715 [32minfo[39m: [32mKnowledge base query "Gustavo, 48996887736, gostaria..." returned 0 results[39m
+2025-06-17 21:50:41:5041 [32minfo[39m: [32mKnowledge base query "gostaria de agendar um claream..." returned 0 results[39m
+2025-06-17 21:50:41:5041 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-17 21:55:07:557 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 21:55:07:557 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 21:55:07:557 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 21:55:07:557 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 21:55:07:557 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 21:55:07:557 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 21:55:07:557 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:02:12:212 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:02:12:212 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:02:12:212 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:02:12:212 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:02:13:213 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:02:13:213 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:02:13:213 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:02:19:219 [32minfo[39m: [32mKnowledge base query "gostaria de agendar um claream..." returned 0 results[39m
+2025-06-17 22:02:20:220 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-17 22:03:10:310 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:03:10:310 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:03:11:311 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:03:11:311 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:03:11:311 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:03:11:311 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:03:11:311 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:07:04:74 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:07:04:74 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:07:04:74 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:07:05:75 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:07:05:75 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:07:05:75 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:07:05:75 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:07:48:748 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:07:48:748 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:07:48:748 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:07:49:749 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:07:49:749 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:07:49:749 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:07:49:749 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:08:27:827 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:08:27:827 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:08:27:827 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:08:27:827 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:08:27:827 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:08:27:827 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:08:27:827 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:09:11:911 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:09:11:911 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:09:11:911 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:09:12:912 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:09:12:912 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:09:12:912 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:09:12:912 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:09:54:954 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:09:54:954 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:09:54:954 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:09:54:954 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:09:54:954 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:09:54:954 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:09:54:954 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:12:17:1217 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:12:17:1217 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:12:17:1217 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:12:18:1218 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:12:18:1218 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:12:18:1218 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:12:18:1218 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:13:07:137 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-17 22:13:43:1343 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:13:43:1343 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:13:43:1343 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:13:43:1343 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:13:43:1343 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:13:43:1343 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:13:43:1343 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:13:44:1344 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-17 22:14:55:1455 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:14:55:1455 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:14:55:1455 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:14:55:1455 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:14:55:1455 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:14:55:1455 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:14:55:1455 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:14:57:1457 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-17 22:15:31:1531 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:15:31:1531 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:15:31:1531 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:15:32:1532 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:15:32:1532 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:15:32:1532 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:15:32:1532 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:15:33:1533 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-17 22:18:22:1822 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:18:22:1822 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:18:22:1822 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:18:23:1823 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:18:23:1823 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:18:23:1823 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:18:23:1823 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-17 22:18:24:1824 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-17 22:18:39:1839 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-17 22:18:39:1839 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-17 22:18:39:1839 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-17 22:18:39:1839 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-17 22:18:39:1839 [32minfo[39m: [32mAI service initialized[39m
+2025-06-17 22:18:39:1839 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-17 22:18:39:1839 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 08:40:26:4026 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 08:40:26:4026 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 08:40:27:4027 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 08:40:27:4027 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 08:40:27:4027 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 08:40:27:4027 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 08:40:27:4027 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 08:40:38:4038 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-18 08:40:43:4043 [32minfo[39m: [32mKnowledge base query "voces fazem clareamento?..." returned 1 results[39m
+2025-06-18 08:41:46:4146 [32minfo[39m: [32mKnowledge base query "gostaria sim! Meu nome é Gusta..." returned 0 results[39m
+2025-06-18 08:41:48:4148 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-18 08:41:48:4148 [32minfo[39m: [32mGetting available time slots for 2025-06-19 with duration 60 minutes[39m
+2025-06-18 08:41:48:4148 [31merror[39m: [31mError getting available time slots: No access, refresh token, API key or refresh handler callback is set.[39m
+2025-06-18 08:41:48:4148 [31merror[39m: [31mError parsing function arguments: No access, refresh token, API key or refresh handler callback is set.[39m
+2025-06-18 08:46:45:4645 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 08:46:45:4645 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 08:46:46:4646 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 08:46:46:4646 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 08:46:46:4646 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 08:46:46:4646 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 08:46:46:4646 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 08:46:54:4654 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-18 08:46:55:4655 [32minfo[39m: [32mKnowledge base query "gostaria de marcar um clareame..." returned 0 results[39m
+2025-06-18 08:46:56:4656 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-18 08:46:56:4656 [32minfo[39m: [32mGetting available time slots for 2025-06-19 with duration 90 minutes[39m
+2025-06-18 08:46:56:4656 [31merror[39m: [31mError getting available time slots: No access, refresh token, API key or refresh handler callback is set.[39m
+2025-06-18 08:46:56:4656 [31merror[39m: [31mError parsing function arguments: No access, refresh token, API key or refresh handler callback is set.[39m
+2025-06-18 08:47:57:4757 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 08:47:57:4757 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 08:47:58:4758 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 08:47:58:4758 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 08:47:58:4758 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 08:47:58:4758 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 08:47:58:4758 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 08:48:01:481 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-18 08:48:03:483 [32minfo[39m: [32mKnowledge base query "gostaria de marcar um clareame..." returned 0 results[39m
+2025-06-18 08:48:04:484 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-18 08:48:04:484 [32minfo[39m: [32mGetting available time slots for 2025-06-19 with duration 90 minutes[39m
+2025-06-18 08:48:04:484 [31merror[39m: [31mError getting available time slots: No access, refresh token, API key or refresh handler callback is set.[39m
+2025-06-18 08:48:04:484 [31merror[39m: [31mError parsing function arguments: No access, refresh token, API key or refresh handler callback is set.[39m
+2025-06-18 08:48:53:4853 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 08:48:53:4853 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 08:48:53:4853 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 08:48:54:4854 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 08:48:54:4854 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 08:48:54:4854 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 08:48:54:4854 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 08:48:56:4856 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-18 08:49:00:490 [32minfo[39m: [32mKnowledge base query "gostaria de marcar um clareame..." returned 0 results[39m
+2025-06-18 08:49:01:491 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-18 08:49:01:491 [32minfo[39m: [32mGetting available time slots for 2025-06-19 with duration 90 minutes[39m
+2025-06-18 08:49:01:491 [31merror[39m: [31mError getting available time slots: Google Calendar API has not been used in project 664825613944 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/calendar-json.googleapis.com/overview?project=664825613944 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.[39m
+2025-06-18 08:49:01:491 [31merror[39m: [31mError parsing function arguments: Google Calendar API has not been used in project 664825613944 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/calendar-json.googleapis.com/overview?project=664825613944 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.[39m
+2025-06-18 08:51:03:513 [32minfo[39m: [32mKnowledge base query "gostaria de marcar um clareame..." returned 0 results[39m
+2025-06-18 08:51:05:515 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-18 08:51:05:515 [32minfo[39m: [32mGetting available time slots for 2025-06-19 with duration 90 minutes[39m
+2025-06-18 08:51:05:515 [31merror[39m: [31mError getting available time slots: Google Calendar API has not been used in project 664825613944 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/calendar-json.googleapis.com/overview?project=664825613944 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.[39m
+2025-06-18 08:51:05:515 [31merror[39m: [31mError parsing function arguments: Google Calendar API has not been used in project 664825613944 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/calendar-json.googleapis.com/overview?project=664825613944 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.[39m
+2025-06-18 08:51:42:5142 [32minfo[39m: [32mKnowledge base query "gostaria de marcar um clareame..." returned 0 results[39m
+2025-06-18 08:51:43:5143 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-18 08:51:43:5143 [32minfo[39m: [32mGetting available time slots for 2025-06-19 with duration 90 minutes[39m
+2025-06-18 08:51:43:5143 [31merror[39m: [31mError getting available time slots: Google Calendar API has not been used in project 664825613944 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/calendar-json.googleapis.com/overview?project=664825613944 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.[39m
+2025-06-18 08:51:43:5143 [31merror[39m: [31mError parsing function arguments: Google Calendar API has not been used in project 664825613944 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/calendar-json.googleapis.com/overview?project=664825613944 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.[39m
+2025-06-18 08:54:03:543 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 08:54:03:543 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 08:54:04:544 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 08:54:04:544 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 08:54:04:544 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 08:54:04:544 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 08:54:04:544 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 08:54:07:547 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-18 08:54:09:549 [32minfo[39m: [32mKnowledge base query "gostaria de marcar um clareame..." returned 0 results[39m
+2025-06-18 08:54:10:5410 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-18 08:54:10:5410 [32minfo[39m: [32mGetting available time slots for 2025-06-19 with duration 90 minutes[39m
+2025-06-18 08:54:11:5411 [32minfo[39m: [32mFound 5 available slots out of 5 total slots for 2025-06-19[39m
+2025-06-18 08:54:12:5412 [32minfo[39m: [32mKnowledge base query "gostaria de marcar um clareame..." returned 0 results[39m
+2025-06-18 08:55:15:5515 [32minfo[39m: [32mKnowledge base query "pode ser as 15 entao..." returned 0 results[39m
+2025-06-18 08:55:17:5517 [32minfo[39m: [32mAI suggested function call: schedule_appointment[39m
+2025-06-18 08:55:17:5517 [32minfo[39m: [32mScheduling appointment for Gustavo, event type: clareamento dental[39m
+2025-06-18 08:55:17:5517 [32minfo[39m: [32mCreating calendar event: clareamento dental with Gustavo[39m
+2025-06-18 08:55:18:5518 [31merror[39m: [31mError creating calendar event: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 08:55:18:5518 [31merror[39m: [31mError scheduling appointment: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 08:55:18:5518 [31merror[39m: [31mError scheduling appointment: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 08:55:19:5519 [32minfo[39m: [32mKnowledge base query "pode ser as 15 entao..." returned 0 results[39m
+2025-06-18 08:58:13:5813 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 08:58:13:5813 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 08:58:14:5814 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 08:58:14:5814 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 08:58:14:5814 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 08:58:14:5814 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 08:58:14:5814 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 08:58:20:5820 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-18 08:58:22:5822 [32minfo[39m: [32mKnowledge base query "gostaria de marcar um clareame..." returned 0 results[39m
+2025-06-18 08:58:23:5823 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-18 08:58:23:5823 [32minfo[39m: [32mGetting available time slots for 2025-06-19 with duration 90 minutes[39m
+2025-06-18 08:58:24:5824 [32minfo[39m: [32mFound 5 available slots out of 5 total slots for 2025-06-19[39m
+2025-06-18 08:58:24:5824 [32minfo[39m: [32mKnowledge base query "gostaria de marcar um clareame..." returned 0 results[39m
+2025-06-18 08:58:44:5844 [32minfo[39m: [32mKnowledge base query "as 15..." returned 0 results[39m
+2025-06-18 08:58:46:5846 [32minfo[39m: [32mAI suggested function call: schedule_appointment[39m
+2025-06-18 08:58:46:5846 [32minfo[39m: [32mScheduling appointment for Gustavo, event type: clareamento dental[39m
+2025-06-18 08:58:46:5846 [32minfo[39m: [32mCreating calendar event: clareamento dental with Gustavo[39m
+2025-06-18 08:58:46:5846 [31merror[39m: [31mError creating calendar event: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 08:58:46:5846 [31merror[39m: [31mError scheduling appointment: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 08:58:46:5846 [31merror[39m: [31mError scheduling appointment: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 08:58:47:5847 [32minfo[39m: [32mKnowledge base query "as 15..." returned 0 results[39m
+2025-06-18 16:41:40:4140 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 16:41:40:4140 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 16:41:40:4140 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 16:41:40:4140 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 16:41:40:4140 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 16:41:40:4140 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 16:41:40:4140 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 16:42:22:4222 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-18 16:42:25:4225 [32minfo[39m: [32mKnowledge base query "oi..." returned 0 results[39m
+2025-06-18 16:42:39:4239 [32minfo[39m: [32mKnowledge base query "voces fazem clareamento?..." returned 1 results[39m
+2025-06-18 16:43:09:439 [32minfo[39m: [32mKnowledge base query "sim, por favor. Gostaria de fa..." returned 0 results[39m
+2025-06-18 16:43:44:4344 [32minfo[39m: [32mKnowledge base query "Gustavo duarte inacio, 4899688..." returned 1 results[39m
+2025-06-18 16:43:46:4346 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-18 16:43:47:4347 [32minfo[39m: [32mGetting available time slots for 2023-10-30 with duration 60 minutes[39m
+2025-06-18 16:43:47:4347 [32minfo[39m: [32mFound 8 available slots out of 8 total slots for 2023-10-30[39m
+2025-06-18 16:43:48:4348 [32minfo[39m: [32mKnowledge base query "Gustavo duarte inacio, 4899688..." returned 1 results[39m
+2025-06-18 16:44:44:4444 [32minfo[39m: [32mKnowledge base query "as 11..." returned 0 results[39m
+2025-06-18 16:45:24:4524 [32minfo[39m: [32mKnowledge base query "sim..." returned 0 results[39m
+2025-06-18 16:45:26:4526 [32minfo[39m: [32mAI suggested function call: schedule_appointment[39m
+2025-06-18 16:45:27:4527 [32minfo[39m: [32mScheduling appointment for Gustavo duarte inacio, event type: clareamento[39m
+2025-06-18 16:45:27:4527 [32minfo[39m: [32mCreating calendar event: clareamento with Gustavo duarte inacio[39m
+2025-06-18 16:45:27:4527 [31merror[39m: [31mError creating calendar event: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 16:45:27:4527 [31merror[39m: [31mError scheduling appointment: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 16:45:27:4527 [31merror[39m: [31mError scheduling appointment: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 16:45:28:4528 [32minfo[39m: [32mKnowledge base query "sim..." returned 0 results[39m
+2025-06-18 16:52:55:5255 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 16:52:55:5255 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 16:52:55:5255 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 16:52:55:5255 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 16:52:55:5255 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 16:52:55:5255 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 16:52:55:5255 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 16:53:46:5346 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 16:53:46:5346 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 16:53:46:5346 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 16:53:46:5346 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 16:53:46:5346 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 16:53:46:5346 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 16:53:46:5346 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 16:55:16:5516 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 16:55:16:5516 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 16:55:16:5516 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 16:55:17:5517 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 16:55:17:5517 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 16:55:17:5517 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 16:55:17:5517 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 16:55:21:5521 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 16:55:21:5521 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 16:55:22:5522 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 16:55:22:5522 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 16:55:22:5522 [33mwarn[39m: [33mNo valid Google Calendar credentials found. Please authorize using this URL: https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar&prompt=consent&response_type=code&client_id=768164127856-ebees9iahhjussgh1j60to3fkgoj7c24.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A3000%2Fauth%2Fgoogle%2Fcallback[39m
+2025-06-18 16:55:22:5522 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 16:55:22:5522 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 16:55:22:5522 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 16:55:52:5552 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 16:55:52:5552 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 16:55:52:5552 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 16:55:53:5553 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 16:55:53:5553 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 16:55:53:5553 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 16:55:53:5553 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 16:55:59:5559 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 16:55:59:5559 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 16:55:59:5559 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 16:55:59:5559 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 16:55:59:5559 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 16:55:59:5559 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 16:55:59:5559 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 16:56:08:568 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-18 16:56:10:5610 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-18 16:56:12:5612 [32minfo[39m: [32mKnowledge base query "ola gostaria de marcar uma lim..." returned 0 results[39m
+2025-06-18 16:56:44:5644 [32minfo[39m: [32mKnowledge base query "gustavo inacio, 48996887736, a..." returned 0 results[39m
+2025-06-18 16:56:46:5646 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-18 16:56:47:5647 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-18 16:56:47:5647 [32minfo[39m: [32mGetting available time slots for 2023-10-30 with duration 60 minutes[39m
+2025-06-18 16:56:47:5647 [32minfo[39m: [32mFound 8 available slots out of 8 total slots for 2023-10-30[39m
+2025-06-18 16:56:49:5649 [32minfo[39m: [32mKnowledge base query "gustavo inacio, 48996887736, a..." returned 0 results[39m
+2025-06-18 16:57:06:576 [32minfo[39m: [32mKnowledge base query "as 9..." returned 0 results[39m
+2025-06-18 16:57:20:5720 [32minfo[39m: [32mKnowledge base query "sim..." returned 0 results[39m
+2025-06-18 16:57:22:5722 [32minfo[39m: [32mAI suggested function call: schedule_appointment[39m
+2025-06-18 16:57:22:5722 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-18 16:57:22:5722 [32minfo[39m: [32mScheduling appointment for gustavo inacio, event type: limpeza dentária[39m
+2025-06-18 16:57:22:5722 [32minfo[39m: [32mCreating calendar event: limpeza dentária with gustavo inacio[39m
+2025-06-18 16:57:22:5722 [31merror[39m: [31mError creating calendar event: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 16:57:22:5722 [31merror[39m: [31mError scheduling appointment: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 16:57:22:5722 [31merror[39m: [31mError scheduling appointment: API keys are not supported by this API. Expected OAuth2 access token or other authentication credentials that assert a principal. See https://cloud.google.com/docs/authentication[39m
+2025-06-18 16:57:23:5723 [32minfo[39m: [32mKnowledge base query "sim..." returned 0 results[39m
+2025-06-18 17:08:04:84 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:08:04:84 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:08:04:84 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:08:04:84 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:08:04:84 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:08:04:84 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:08:04:84 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:08:12:812 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-18 17:08:14:814 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-18 17:08:16:816 [32minfo[39m: [32mKnowledge base query "ola gostaria de marcar uma lim..." returned 0 results[39m
+2025-06-18 17:08:28:828 [32minfo[39m: [32mKnowledge base query "gustavo inacio, 48996887736, a..." returned 0 results[39m
+2025-06-18 17:08:29:829 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-18 17:08:30:830 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-18 17:08:30:830 [32minfo[39m: [32mGetting available time slots for 2023-10-30 with duration 60 minutes[39m
+2025-06-18 17:08:30:830 [31merror[39m: [31mError getting available time slots: No access, refresh token, API key or refresh handler callback is set.[39m
+2025-06-18 17:08:30:830 [31merror[39m: [31mError parsing function arguments: No access, refresh token, API key or refresh handler callback is set.[39m
+2025-06-18 17:09:17:917 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:09:17:917 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:09:17:917 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:09:17:917 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:09:17:917 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:09:17:917 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:09:17:917 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:14:57:1457 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:14:57:1457 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:14:57:1457 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:14:57:1457 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:14:57:1457 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:14:57:1457 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:14:57:1457 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:15:18:1518 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:15:18:1518 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:15:18:1518 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:15:19:1519 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:15:19:1519 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:15:19:1519 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:15:19:1519 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:15:53:1553 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:15:53:1553 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:15:54:1554 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:15:54:1554 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:15:54:1554 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:15:54:1554 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:15:54:1554 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:17:56:1756 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:17:56:1756 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:17:56:1756 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:17:56:1756 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:17:56:1756 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:17:56:1756 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:17:56:1756 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:21:57:2157 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:21:57:2157 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:21:57:2157 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:21:57:2157 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:21:57:2157 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:21:57:2157 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:21:57:2157 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:23:04:234 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:23:04:234 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:23:04:234 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:23:04:234 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:23:04:234 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:23:04:234 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:23:04:234 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:24:39:2439 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:24:39:2439 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:24:39:2439 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:24:39:2439 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:24:39:2439 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:24:39:2439 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:24:39:2439 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:24:50:2450 [31merror[39m: [31mUnhandled error in route handler: invalid_grant[39m
+2025-06-18 17:24:50:2450 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:29:26:2926 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:29:26:2926 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:29:26:2926 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:29:26:2926 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:29:26:2926 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:29:26:2926 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:29:26:2926 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:29:41:2941 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:29:41:2941 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:29:41:2941 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:29:41:2941 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:29:41:2941 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:29:41:2941 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:29:41:2941 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:33:01:331 [31merror[39m: [31mUnhandled error in route handler: Cannot read properties of undefined (reading 'client_id')[39m
+2025-06-18 17:33:01:331 [31merror[39m: [31mUnhandled error: Cannot read properties of undefined (reading 'client_id') Cannot read properties of undefined (reading 'client_id')[39m
+2025-06-18 17:33:04:334 [31merror[39m: [31mUnhandled error in route handler: Cannot read properties of undefined (reading 'client_id')[39m
+2025-06-18 17:33:04:334 [31merror[39m: [31mUnhandled error: Cannot read properties of undefined (reading 'client_id') Cannot read properties of undefined (reading 'client_id')[39m
+2025-06-18 17:33:06:336 [31merror[39m: [31mUnhandled error in route handler: Cannot read properties of undefined (reading 'client_id')[39m
+2025-06-18 17:33:06:336 [31merror[39m: [31mUnhandled error: Cannot read properties of undefined (reading 'client_id') Cannot read properties of undefined (reading 'client_id')[39m
+2025-06-18 17:33:07:337 [31merror[39m: [31mUnhandled error in route handler: Cannot read properties of undefined (reading 'client_id')[39m
+2025-06-18 17:33:07:337 [31merror[39m: [31mUnhandled error: Cannot read properties of undefined (reading 'client_id') Cannot read properties of undefined (reading 'client_id')[39m
+2025-06-18 17:34:22:3422 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:34:22:3422 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:34:22:3422 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:34:22:3422 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:34:22:3422 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:34:22:3422 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:34:22:3422 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:34:46:3446 [31merror[39m: [31mUnhandled error in route handler: invalid_grant[39m
+2025-06-18 17:34:46:3446 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:35:33:3533 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:35:33:3533 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:35:33:3533 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:35:33:3533 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:35:33:3533 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:35:33:3533 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:35:33:3533 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:36:20:3620 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:36:20:3620 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:36:20:3620 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:36:21:3621 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:36:21:3621 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:36:21:3621 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:36:21:3621 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:38:53:3853 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:38:53:3853 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:38:53:3853 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:38:53:3853 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:38:53:3853 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:38:53:3853 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:38:53:3853 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:39:58:3958 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:39:58:3958 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:39:58:3958 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:39:59:3959 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:39:59:3959 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:39:59:3959 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:39:59:3959 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:40:43:4043 [32minfo[39m: [32mGoogle callback received with code: 4/0AUJR-x5HYvdeBUu3cPHeUKJ10dWUIP_V-tt7_zyeUnLkjDqGSbeEh5mplSVuHMAOaF1vLA[39m
+2025-06-18 17:40:43:4043 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:41:16:4116 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:41:16:4116 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:41:16:4116 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:41:16:4116 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:41:16:4116 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:41:16:4116 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:41:16:4116 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:42:04:424 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:42:04:424 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:42:04:424 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:42:04:424 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:42:04:424 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:42:04:424 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:42:04:424 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:43:04:434 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:43:04:434 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:43:04:434 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:43:04:434 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:43:04:434 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:43:04:434 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:43:04:434 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:43:51:4351 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:43:51:4351 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:43:51:4351 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:43:51:4351 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:43:51:4351 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:43:51:4351 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:43:51:4351 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:43:57:4357 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:43:57:4357 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:43:57:4357 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:43:57:4357 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:43:57:4357 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:43:57:4357 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:43:57:4357 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:44:20:4420 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:44:36:4436 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:44:36:4436 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:44:36:4436 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:44:36:4436 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:44:36:4436 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:44:37:4437 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:44:37:4437 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:44:39:4439 [31merror[39m: [31mError setting credentials: invalid_grant[39m
+2025-06-18 17:44:39:4439 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:47:41:4741 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:47:41:4741 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:47:41:4741 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:47:41:4741 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:47:41:4741 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:47:41:4741 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:47:41:4741 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:48:08:488 [31merror[39m: [31mError setting credentials: invalid_grant[39m
+2025-06-18 17:48:08:488 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:48:21:4821 [31merror[39m: [31mError setting credentials: invalid_grant[39m
+2025-06-18 17:48:21:4821 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:49:15:4915 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:49:15:4915 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:49:15:4915 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:49:16:4916 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:49:16:4916 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:49:16:4916 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:49:16:4916 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:49:22:4922 [32minfo[39m: [32mCode: 4/0AUJR-x6hT4XXqMW7S2arh_UJB3xGZfXnLbnpE0VZzX9DT8HfFT1dOGXxhXqJN9tdyWYE8w[39m
+2025-06-18 17:49:22:4922 [31merror[39m: [31mError setting credentials: invalid_grant[39m
+2025-06-18 17:49:22:4922 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:54:02:542 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:54:02:542 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:54:02:542 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:54:02:542 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:54:02:542 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:54:02:542 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:54:02:542 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:54:47:5447 [32minfo[39m: [32mCode: 4/0AUJR-x5F9xHt4OSVkMAjXdY1R9v11-jJH-hQc9FTtFJyXNcyYHI4aoKTE2RqT_l1K10OSw[39m
+2025-06-18 17:54:47:5447 [31merror[39m: [31mError setting credentials: invalid_grant[39m
+2025-06-18 17:54:47:5447 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:56:34:5634 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:56:34:5634 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:56:35:5635 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:56:35:5635 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:56:35:5635 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:56:35:5635 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:56:35:5635 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:56:55:5655 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:56:56:5656 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:56:56:5656 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:56:56:5656 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:56:56:5656 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:56:56:5656 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:56:56:5656 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:57:31:5731 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:57:31:5731 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:57:31:5731 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:57:31:5731 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:57:31:5731 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:57:31:5731 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:57:31:5731 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:57:38:5738 [32minfo[39m: [32mCode: 4/0AUJR-x4_DmjknA23f-MFV-rTvf4bwJ_tvdGGWa09TwtBA04VpUd8MKHwJGafDhi8PyEPeg[39m
+2025-06-18 17:57:38:5738 [31merror[39m: [31mError setting credentials: invalid_grant[39m
+2025-06-18 17:57:38:5738 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:58:32:5832 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:58:32:5832 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:58:32:5832 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:58:33:5833 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:58:33:5833 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:58:33:5833 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:58:33:5833 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:58:43:5843 [32minfo[39m: [32mCode: 4/0AUJR-x6kkaJN9rKm-gUK55TnXJFTRVscKPrzfs0jd2BbO70xQi-eFLiBrukeWowDnBgB5g[39m
+2025-06-18 17:58:44:5844 [31merror[39m: [31mError setting credentials: invalid_grant[39m
+2025-06-18 17:58:44:5844 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:59:04:594 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 17:59:04:594 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 17:59:04:594 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 17:59:04:594 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 17:59:04:594 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 17:59:04:594 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 17:59:04:594 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 17:59:10:5910 [32minfo[39m: [32mCode: 4/0AUJR-x4AoeW-8m7oJfLomrSygEh8pLpWfO7jhLF1f-EHWM-J1kajatyrtajzzJzBgqAg4g[39m
+2025-06-18 17:59:10:5910 [31merror[39m: [31mError setting credentials: invalid_grant[39m
+2025-06-18 17:59:10:5910 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:00:47:047 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:00:47:047 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:00:47:047 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:00:48:048 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:00:48:048 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:00:48:048 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:00:48:048 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:00:54:054 [32minfo[39m: [32mCode: 4/0AVMBsJiu8_lVBit_5uBrxG4SQCwv0aDoGZIt_h2EFgb-nhBCyt8_YUp_aUE2ds3zxOjAcA[39m
+2025-06-18 18:00:54:054 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:00:54:054 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:01:27:127 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:01:27:127 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:01:27:127 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:01:27:127 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:01:27:127 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:01:27:127 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:01:27:127 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:01:31:131 [32minfo[39m: [32mCode: 4/0AVMBsJgtqkmWRjTfivww86befgZ-pb1XNXgwHZb60xcFmeDFu5hhjd6aOK9HilivTsJR7Q[39m
+2025-06-18 18:01:32:132 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:01:32:132 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:10:07:107 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:10:07:107 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:10:08:108 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:10:08:108 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:10:08:108 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:10:08:108 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:10:08:108 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:10:16:1016 [32minfo[39m: [32mCode: 4/0AUJR-x5HOm5tvb7eoPLGIUCfGwbSDsH-4scIAb2KGwjonW6EybBSH22YX1AtRf7lV5XO0g[39m
+2025-06-18 18:10:16:1016 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:10:16:1016 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:11:40:1140 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:11:40:1140 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:11:41:1141 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:11:41:1141 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:11:41:1141 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:11:41:1141 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:11:41:1141 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:11:53:1153 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:11:53:1153 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:11:53:1153 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:11:53:1153 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:11:53:1153 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:11:53:1153 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:11:53:1153 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:12:09:129 [32minfo[39m: [32mCode: 4/0AVMBsJjrluUgbebwbu4-UkrZzjumPb0Wgf6O6q_EuawRusYLEJoZ_1Q4ZzPjfeinTXY-qw[39m
+2025-06-18 18:12:09:129 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:12:09:129 [31merror[39m: [31mUnhandled error: invalid_request invalid_request[39m
+2025-06-18 18:12:25:1225 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:12:25:1225 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:12:25:1225 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:12:25:1225 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:12:25:1225 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:12:25:1225 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:12:25:1225 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:12:37:1237 [32minfo[39m: [32mCode: 4/0AUJR-x7WVTN4-4_N2P4T0Od8R2QAmlo-ajQs398z_o_XjDF2P_6dvgWiF9P5T_bnHoAonw[39m
+2025-06-18 18:12:37:1237 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:12:37:1237 [31merror[39m: [31mUnhandled error: invalid_request invalid_request[39m
+2025-06-18 18:13:14:1314 [32minfo[39m: [32mCode: 4/0AUJR-x5fhUh4tW0GmPTmMyQ7q7CBVHJEyR4iQynFh5benw3-Y3rLrsbT8i7bGpFeBQUQKg[39m
+2025-06-18 18:13:14:1314 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:13:14:1314 [31merror[39m: [31mUnhandled error: invalid_request invalid_request[39m
+2025-06-18 18:13:43:1343 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:13:43:1343 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:13:43:1343 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:13:43:1343 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:13:43:1343 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:13:43:1343 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:13:43:1343 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:13:56:1356 [32minfo[39m: [32mCode: 4/0AUJR-x57pWgKfeH_6D1QYcqKzjLaWhOehKssE5pIEd_VZqKUQlM18yM2PAvJ2fguso0rpg[39m
+2025-06-18 18:13:56:1356 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:13:56:1356 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:18:36:1836 [32minfo[39m: [32mCode: 4/0AUJR-x4kEKBuA-JeipNPYcsq0zEaFmduEWriEsC4NXqBnd6fx_gGfxNrDRgxiqf7jjYC0g[39m
+2025-06-18 18:18:36:1836 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:18:36:1836 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:20:07:207 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:20:07:207 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:20:07:207 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:20:08:208 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:20:08:208 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:20:08:208 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:20:08:208 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:20:11:2011 [32minfo[39m: [32mCode: 4/0AUJR-x510DD3nS1WSOBt38ixxaBs6UxKp0xmnWiFP7hrUFjLG5ucVYoKF2DpISLK_9RpIA[39m
+2025-06-18 18:20:11:2011 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:20:11:2011 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:20:51:2051 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:20:51:2051 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:20:51:2051 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:20:51:2051 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:20:51:2051 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:20:51:2051 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:20:51:2051 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:20:57:2057 [32minfo[39m: [32mCode: 4/0AUJR-x7zBUrs-mFnj3oeujYVUQku1wpdLSAe1GL3YLwQM83DRPynSzJzCiqwZYy6Kd5XgA[39m
+2025-06-18 18:20:57:2057 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:20:57:2057 [31merror[39m: [31mUnhandled error: invalid_request invalid_request[39m
+2025-06-18 18:22:14:2214 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:22:14:2214 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:22:14:2214 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:22:14:2214 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:22:14:2214 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:22:14:2214 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:22:14:2214 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:24:14:2414 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:24:14:2414 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:24:14:2414 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:24:14:2414 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:24:14:2414 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:24:14:2414 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:24:14:2414 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:24:22:2422 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:24:22:2422 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:24:22:2422 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:24:23:2423 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:24:23:2423 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:24:23:2423 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:24:23:2423 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:25:07:257 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:25:07:257 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:25:07:257 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:25:08:258 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:25:08:258 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:25:08:258 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:25:08:258 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:25:21:2521 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:25:21:2521 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:25:22:2522 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:25:22:2522 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:25:22:2522 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:25:22:2522 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:25:22:2522 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:25:38:2538 [32minfo[39m: [32mCode: 4/0AUJR-x4KgOnSaYI3rpb4PCJQxEBGZce67u14h3iAxXur2Hi_8Qzh06qSQIj-2cQckyMt6w[39m
+2025-06-18 18:25:38:2538 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:25:38:2538 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:31:28:3128 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:31:28:3128 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:31:28:3128 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:31:28:3128 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:31:28:3128 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:31:28:3128 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:31:28:3128 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:33:32:3332 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:33:32:3332 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:33:32:3332 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:33:32:3332 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:33:32:3332 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:33:32:3332 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:33:32:3332 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:34:35:3435 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:34:35:3435 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:34:35:3435 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:34:35:3435 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:34:35:3435 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:34:35:3435 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:34:35:3435 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:35:20:3520 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 18:35:20:3520 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 18:35:20:3520 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 18:35:20:3520 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 18:35:20:3520 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 18:35:20:3520 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 18:35:20:3520 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 18:35:37:3537 [32minfo[39m: [32mCode: 4/0AUJR-x7kcAJXRso8vLre-zAbeK7JBgtDWQ90DCFI0LzTw2v9XJ_HQItDvHf5Yuyo8qER0w[39m
+2025-06-18 18:35:38:3538 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:35:38:3538 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 19:25:21:2521 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 19:25:21:2521 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 19:25:21:2521 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 19:25:21:2521 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 19:25:21:2521 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 19:25:21:2521 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 19:25:21:2521 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 19:25:35:2535 [31merror[39m: [31mError setting credentials: Code verifier not found. Please start the authorization flow again.[39m
+2025-06-18 19:25:35:2535 [31merror[39m: [31mUnhandled error in route handler: Code verifier not found. Please start the authorization flow again.[39m
+2025-06-18 19:25:35:2535 [31merror[39m: [31mUnhandled error: Code verifier not found. Please start the authorization flow again. Code verifier not found. Please start the authorization flow again.[39m
+2025-06-18 19:26:18:2618 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 19:26:18:2618 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 19:26:18:2618 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 19:26:19:2619 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 19:26:19:2619 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 19:26:19:2619 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 19:26:19:2619 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 19:26:23:2623 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 19:26:23:2623 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 19:26:23:2623 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 19:26:23:2623 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 19:26:23:2623 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 19:26:23:2623 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 19:26:23:2623 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 19:26:59:2659 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 19:26:59:2659 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 19:26:59:2659 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 19:26:59:2659 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 19:26:59:2659 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 19:26:59:2659 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 19:26:59:2659 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-18 19:27:05:275 [31merror[39m: [31mError setting credentials: Code verifier not found. Please start the authorization flow again.[39m
+2025-06-18 19:27:05:275 [31merror[39m: [31mUnhandled error in route handler: Code verifier not found. Please start the authorization flow again.[39m
+2025-06-18 19:27:05:275 [31merror[39m: [31mUnhandled error: Code verifier not found. Please start the authorization flow again. Code verifier not found. Please start the authorization flow again.[39m
+2025-06-18 19:29:23:2923 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-18 19:29:23:2923 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-18 19:29:23:2923 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-18 19:29:23:2923 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-18 19:29:23:2923 [32minfo[39m: [32mAI service initialized[39m
+2025-06-18 19:29:23:2923 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-18 19:29:23:2923 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 09:54:31:5431 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 09:54:31:5431 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 09:54:31:5431 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 09:54:32:5432 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 09:54:32:5432 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 09:54:32:5432 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 09:54:32:5432 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 09:54:36:5436 [32minfo[39m: [32mGenerated OAuth2 authorization URL with PKCE[39m
+2025-06-20 09:54:36:5436 [32minfo[39m: [32mGenerated OAuth2 authorization URL with PKCE[39m
+2025-06-20 09:54:44:5444 [32minfo[39m: [32mExchanging authorization code for tokens with code verifier[39m
+2025-06-20 09:54:45:5445 [32minfo[39m: [32mSuccessfully obtained and set Google Calendar access tokens[39m
+2025-06-20 09:55:32:5532 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-20 09:55:34:5534 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-20 09:55:38:5538 [32minfo[39m: [32mKnowledge base query "ola bom dia! gostaria de marca..." returned 0 results[39m
+2025-06-20 09:56:05:565 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, pode ser a..." returned 0 results[39m
+2025-06-20 09:56:07:567 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-20 09:56:08:568 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-20 09:56:08:568 [32minfo[39m: [32mGetting available time slots for 2025-06-21 with duration 60 minutes[39m
+2025-06-20 09:56:08:568 [31merror[39m: [31mError getting available time slots: Request had insufficient authentication scopes.[39m
+2025-06-20 09:56:08:568 [31merror[39m: [31mError parsing function arguments: Request had insufficient authentication scopes.[39m
+2025-06-20 09:59:02:592 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 09:59:02:592 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 09:59:02:592 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 09:59:03:593 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 09:59:03:593 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 09:59:03:593 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 09:59:03:593 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:00:21:021 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:00:21:021 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:00:21:021 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:00:21:021 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:00:21:021 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:00:21:021 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:00:21:021 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:01:08:18 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-20 10:01:12:112 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:01:13:113 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-20 10:01:14:114 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-20 10:01:14:114 [32minfo[39m: [32mGetting available time slots for 2023-10-04 with duration 90 minutes[39m
+2025-06-20 10:01:14:114 [31merror[39m: [31mError getting available time slots: No access, refresh token, API key or refresh handler callback is set.[39m
+2025-06-20 10:01:14:114 [31merror[39m: [31mError parsing function arguments: No access, refresh token, API key or refresh handler callback is set.[39m
+2025-06-20 10:01:37:137 [32minfo[39m: [32mGenerated OAuth2 authorization URL with PKCE[39m
+2025-06-20 10:01:37:137 [32minfo[39m: [32mGenerated OAuth2 authorization URL with PKCE[39m
+2025-06-20 10:01:55:155 [32minfo[39m: [32mExchanging authorization code for tokens with code verifier[39m
+2025-06-20 10:01:56:156 [32minfo[39m: [32mSuccessfully obtained and set Google Calendar access tokens[39m
+2025-06-20 10:02:03:23 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:02:04:24 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-20 10:02:06:26 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-20 10:02:06:26 [32minfo[39m: [32mGetting available time slots for 2023-10-07 with duration 90 minutes[39m
+2025-06-20 10:02:06:26 [32minfo[39m: [32mFound 5 available slots out of 5 total slots for 2023-10-07[39m
+2025-06-20 10:02:08:28 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:02:24:224 [32minfo[39m: [32mKnowledge base query "pode ser as 9..." returned 0 results[39m
+2025-06-20 10:02:58:258 [32minfo[39m: [32mKnowledge base query "48996887736..." returned 0 results[39m
+2025-06-20 10:02:59:259 [32minfo[39m: [32mAI suggested function call: schedule_appointment[39m
+2025-06-20 10:03:00:30 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-20 10:03:00:30 [32minfo[39m: [32mScheduling appointment for gustavo, event type: clareamento[39m
+2025-06-20 10:03:00:30 [32minfo[39m: [32mCreating calendar event: clareamento with gustavo[39m
+2025-06-20 10:03:01:31 [32minfo[39m: [32mCalendar event created successfully with ID: 9vqd6h0rdotk352le6pjj4e2bo[39m
+2025-06-20 10:03:01:31 [32minfo[39m: [32mAppointment scheduled successfully with ID: 9vqd6h0rdotk352le6pjj4e2bo[39m
+2025-06-20 10:03:01:31 [32minfo[39m: [32mKnowledge base query "48996887736..." returned 0 results[39m
+2025-06-20 10:10:41:1041 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:10:41:1041 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:10:41:1041 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:10:42:1042 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:10:42:1042 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:10:42:1042 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:10:42:1042 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:11:03:113 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:11:03:113 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:11:03:113 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:11:03:113 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:11:03:113 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:11:03:113 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:11:03:113 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:13:44:1344 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:13:44:1344 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:13:44:1344 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:13:44:1344 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:13:44:1344 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:13:44:1344 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:13:44:1344 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:15:01:151 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:15:01:151 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:15:01:151 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:15:02:152 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:15:02:152 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:15:02:152 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:15:02:152 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:20:21:2021 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:20:21:2021 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:20:21:2021 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:20:22:2022 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:20:22:2022 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:20:22:2022 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:20:22:2022 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:20:26:2026 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:20:26:2026 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:20:27:2027 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:20:27:2027 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:20:27:2027 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:20:27:2027 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:20:27:2027 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:22:43:2243 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:22:43:2243 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:22:43:2243 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:22:43:2243 [32minfo[39m: [32mNo saved tokens found, authentication required[39m
+2025-06-20 10:22:43:2243 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:22:43:2243 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:22:43:2243 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:22:43:2243 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:23:21:2321 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:23:21:2321 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:23:21:2321 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:23:21:2321 [32minfo[39m: [32mNo saved tokens found, authentication required[39m
+2025-06-20 10:23:21:2321 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:23:21:2321 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:23:21:2321 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:23:21:2321 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:24:09:249 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:24:09:249 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:24:09:249 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:24:09:249 [32minfo[39m: [32mNo saved tokens found, authentication required[39m
+2025-06-20 10:24:09:249 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:24:09:249 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:24:09:249 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:24:09:249 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:25:19:2519 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:25:19:2519 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:25:19:2519 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:25:20:2520 [32minfo[39m: [32mNo saved tokens found, authentication required[39m
+2025-06-20 10:25:20:2520 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:25:20:2520 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:25:20:2520 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:25:20:2520 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:25:42:2542 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:25:42:2542 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:25:42:2542 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:25:43:2543 [32minfo[39m: [32mNo saved tokens found, authentication required[39m
+2025-06-20 10:25:43:2543 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:25:43:2543 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:25:43:2543 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:25:43:2543 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:25:49:2549 [32minfo[39m: [32mGenerated OAuth2 authorization URL with PKCE[39m
+2025-06-20 10:25:50:2550 [32minfo[39m: [32mGenerated OAuth2 authorization URL with PKCE[39m
+2025-06-20 10:26:00:260 [32minfo[39m: [32mExchanging authorization code for tokens with code verifier[39m
+2025-06-20 10:26:00:260 [32minfo[39m: [32mTokens saved to file successfully[39m
+2025-06-20 10:26:00:260 [32minfo[39m: [32mSuccessfully obtained and set Google Calendar access tokens[39m
+2025-06-20 10:26:04:264 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:26:04:264 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:26:04:264 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:26:05:265 [32minfo[39m: [32mLoading saved tokens from file[39m
+2025-06-20 10:26:05:265 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:26:05:265 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:26:05:265 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:26:05:265 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:26:52:2652 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-20 10:26:56:2656 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:26:57:2657 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-20 10:26:59:2659 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-20 10:26:59:2659 [32minfo[39m: [32mGetting available time slots for 2023-10-14 with duration 90 minutes[39m
+2025-06-20 10:26:59:2659 [32minfo[39m: [32mFound 5 available slots out of 5 total slots for 2023-10-14[39m
+2025-06-20 10:27:00:270 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:27:12:2712 [32minfo[39m: [32mKnowledge base query "10:30..." returned 0 results[39m
+2025-06-20 10:27:20:2720 [32minfo[39m: [32mKnowledge base query "48996887736..." returned 0 results[39m
+2025-06-20 10:27:22:2722 [32minfo[39m: [32mAI suggested function call: schedule_appointment[39m
+2025-06-20 10:27:23:2723 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-20 10:27:23:2723 [32minfo[39m: [32mScheduling appointment for gustavo, event type: clareamento[39m
+2025-06-20 10:27:23:2723 [32minfo[39m: [32mCreating calendar event: clareamento with gustavo[39m
+2025-06-20 10:27:24:2724 [32minfo[39m: [32mCalendar event created successfully with ID: qq8gh9s4e3491tb4js50ah8l5k[39m
+2025-06-20 10:27:24:2724 [32minfo[39m: [32mAppointment scheduled successfully with ID: qq8gh9s4e3491tb4js50ah8l5k[39m
+2025-06-20 10:27:25:2725 [32minfo[39m: [32mKnowledge base query "48996887736..." returned 0 results[39m
+2025-06-20 10:28:00:280 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:28:01:281 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:28:01:281 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:28:01:281 [32minfo[39m: [32mLoading saved tokens from file[39m
+2025-06-20 10:28:01:281 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:28:01:281 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:28:01:281 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:28:01:281 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:28:06:286 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:28:06:286 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:28:06:286 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:28:06:286 [32minfo[39m: [32mLoading saved tokens from file[39m
+2025-06-20 10:28:06:286 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:28:06:286 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:28:06:286 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:28:06:286 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:28:34:2834 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:28:34:2834 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:28:34:2834 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:28:35:2835 [32minfo[39m: [32mLoading saved tokens from file[39m
+2025-06-20 10:28:35:2835 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:28:35:2835 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:28:35:2835 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:28:35:2835 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:28:46:2846 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-20 10:28:49:2849 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:28:50:2850 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-20 10:28:51:2851 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-20 10:28:51:2851 [32minfo[39m: [32mGetting available time slots for 2023-11-29 with duration 90 minutes[39m
+2025-06-20 10:28:52:2852 [32minfo[39m: [32mFound 5 available slots out of 5 total slots for 2023-11-29[39m
+2025-06-20 10:28:52:2852 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:29:39:2939 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:29:39:2939 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:29:39:2939 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:29:39:2939 [32minfo[39m: [32mLoading saved tokens from file[39m
+2025-06-20 10:29:39:2939 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:29:39:2939 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:29:39:2939 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:29:39:2939 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:29:50:2950 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-20 10:29:52:2952 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:29:53:2953 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-20 10:29:54:2954 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-20 10:29:54:2954 [32minfo[39m: [32mGetting available time slots for 2023-10-06 with duration 90 minutes[39m
+2025-06-20 10:29:55:2955 [32minfo[39m: [32mFound 5 available slots out of 5 total slots for 2023-10-06[39m
+2025-06-20 10:29:56:2956 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:30:12:3012 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:30:12:3012 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:30:12:3012 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:30:12:3012 [32minfo[39m: [32mLoading saved tokens from file[39m
+2025-06-20 10:30:12:3012 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:30:12:3012 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:30:12:3012 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:30:12:3012 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:30:15:3015 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-20 10:30:17:3017 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:30:18:3018 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-20 10:30:18:3018 [32minfo[39m: [32mCurrent date: 2025-06-20, current day: Friday, current time: 10:30[39m
+2025-06-20 10:30:19:3019 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-20 10:30:19:3019 [32minfo[39m: [32mGetting available time slots for 2023-10-06 with duration 90 minutes[39m
+2025-06-20 10:30:20:3020 [32minfo[39m: [32mFound 5 available slots out of 5 total slots for 2023-10-06[39m
+2025-06-20 10:30:21:3021 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:33:49:3349 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:33:49:3349 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:33:49:3349 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:33:49:3349 [32minfo[39m: [32mLoading saved tokens from file[39m
+2025-06-20 10:33:49:3349 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:33:49:3349 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:33:49:3349 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:33:49:3349 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:34:06:346 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:34:06:346 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:34:06:346 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:34:06:346 [32minfo[39m: [32mLoading saved tokens from file[39m
+2025-06-20 10:34:06:346 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:34:06:346 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:34:06:346 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:34:06:346 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:34:34:3434 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-20 10:34:38:3438 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:34:39:3439 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-20 10:34:39:3439 [32minfo[39m: [32mCurrent date: 2025-06-20, current day: Friday, current time: 10:34[39m
+2025-06-20 10:34:40:3440 [32minfo[39m: [32mExtracted appointment info:[39m
+2025-06-20 10:34:40:3440 [32minfo[39m: [32mGetting available time slots for 2025-06-21 with duration 90 minutes[39m
+2025-06-20 10:34:41:3441 [32minfo[39m: [32mFound 5 available slots out of 5 total slots for 2025-06-21[39m
+2025-06-20 10:34:41:3441 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:36:03:363 [32minfo[39m: [32mWhatsApp service initialized[39m
+2025-06-20 10:36:03:363 [32minfo[39m: [32mConversation service initialized with hourly cleanup[39m
+2025-06-20 10:36:03:363 [32minfo[39m: [32mKnowledge service initialized[39m
+2025-06-20 10:36:04:364 [32minfo[39m: [32mLoading saved tokens from file[39m
+2025-06-20 10:36:04:364 [32minfo[39m: [32mCalendar service initialized[39m
+2025-06-20 10:36:04:364 [32minfo[39m: [32mAI service initialized[39m
+2025-06-20 10:36:04:364 [32minfo[39m: [32mServer running on port 3000 in development mode[39m
+2025-06-20 10:36:04:364 [32minfo[39m: [32mLogs directory created or already exists[39m
+2025-06-20 10:36:26:3626 [32minfo[39m: [32mCreating new conversation for user: test-user[39m
+2025-06-20 10:36:28:3628 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:36:29:3629 [32minfo[39m: [32mAI suggested function call: check_availability[39m
+2025-06-20 10:36:29:3629 [32minfo[39m: [32mCurrent date: 2025-06-20, current day: Friday, current time: 10:36[39m
+2025-06-20 10:36:30:3630 [32minfo[39m: [32mGetting available time slots for 2025-06-21 with duration 90 minutes[39m
+2025-06-20 10:36:30:3630 [32minfo[39m: [32mFound 5 available slots out of 5 total slots for 2025-06-21[39m
+2025-06-20 10:36:31:3631 [32minfo[39m: [32mKnowledge base query "meu nome é gustavo, gostaria d..." returned 0 results[39m
+2025-06-20 10:36:58:3658 [32minfo[39m: [32mKnowledge base query "pode ser as 15..." returned 0 results[39m
+2025-06-20 10:37:16:3716 [32minfo[39m: [32mKnowledge base query "48996887736..." returned 0 results[39m
+2025-06-20 10:37:32:3732 [32minfo[39m: [32mKnowledge base query "sim!..." returned 0 results[39m
+2025-06-20 10:37:33:3733 [32minfo[39m: [32mAI suggested function call: schedule_appointment[39m
+2025-06-20 10:37:33:3733 [32minfo[39m: [32mCurrent date: 2025-06-20, current day: Friday, current time: 10:37[39m
+2025-06-20 10:37:34:3734 [32minfo[39m: [32mScheduling appointment for gustavo, event type: clareamento[39m
+2025-06-20 10:37:34:3734 [32minfo[39m: [32mCreating calendar event: clareamento with gustavo[39m
+2025-06-20 10:37:35:3735 [32minfo[39m: [32mCalendar event created successfully with ID: uilv8tmj74hdu2aecnj2ml55ts[39m
+2025-06-20 10:37:35:3735 [32minfo[39m: [32mAppointment scheduled successfully with ID: uilv8tmj74hdu2aecnj2ml55ts[39m
+2025-06-20 10:37:35:3735 [32minfo[39m: [32mKnowledge base query "sim!..." returned 0 results[39m
+{"level":"info","message":"WhatsApp service initialized","timestamp":"2025-06-20 16:11:41:1141"}
+{"level":"info","message":"Conversation service initialized with hourly cleanup","timestamp":"2025-06-20 16:11:41:1141"}
+{"level":"info","message":"Knowledge service initialized","timestamp":"2025-06-20 16:11:41:1141"}
+{"level":"info","message":"Saved tokens expired, need to re-authenticate","timestamp":"2025-06-20 16:11:42:1142"}
+{"level":"info","message":"Calendar service initialized","timestamp":"2025-06-20 16:11:42:1142"}
+{"level":"info","message":"AI service initialized","timestamp":"2025-06-20 16:11:42:1142"}
+{"level":"debug","message":"AI function definitions configured","timestamp":"2025-06-20 16:11:42:1142"}
+{"level":"info","message":"Server running on port 3000 in development mode","timestamp":"2025-06-20 16:11:42:1142"}
+{"level":"info","message":"Logs directory created or already exists","timestamp":"2025-06-20 16:11:42:1142"}
+{"level":"info","message":"WhatsApp service initialized","timestamp":"2025-06-20 16:12:36:1236"}
+{"level":"info","message":"Conversation service initialized with hourly cleanup","timestamp":"2025-06-20 16:12:36:1236"}
+{"level":"info","message":"Knowledge service initialized","timestamp":"2025-06-20 16:12:37:1237"}
+{"level":"info","message":"Saved tokens expired, need to re-authenticate","timestamp":"2025-06-20 16:12:37:1237"}
+{"level":"info","message":"Calendar service initialized","timestamp":"2025-06-20 16:12:37:1237"}
+{"level":"info","message":"AI service initialized","timestamp":"2025-06-20 16:12:37:1237"}
+{"level":"debug","message":"AI function definitions configured","timestamp":"2025-06-20 16:12:37:1237"}
+{"level":"info","message":"Server running on port 3000 in development mode","timestamp":"2025-06-20 16:12:37:1237"}
+{"level":"info","message":"Logs directory created or already exists","timestamp":"2025-06-20 16:12:37:1237"}
+{"level":"http","message":"GET /api/calendar/auth","timestamp":"2025-06-20 16:12:40:1240"}
+{"level":"info","message":"Generated OAuth2 authorization URL with PKCE","timestamp":"2025-06-20 16:12:40:1240"}
+{"level":"http","message":"GET /api/calendar/auth","timestamp":"2025-06-20 16:12:41:1241"}
+{"level":"info","message":"Generated OAuth2 authorization URL with PKCE","timestamp":"2025-06-20 16:12:41:1241"}
+{"level":"http","message":"GET /api/auth/google/callback?code=4/0AUJR-x51e9-HnUQkyEV_yidYWZRha0l_OknqKmeRGBzzEEHM53N07lHWbP-VK5uqD8EgoA&scope=https://www.googleapis.com/auth/calendar.events%20https://www.googleapis.com/auth/calendar.freebusy","timestamp":"2025-06-20 16:12:50:1250"}
+{"level":"info","message":"Exchanging authorization code for tokens with code verifier","timestamp":"2025-06-20 16:12:50:1250"}
+{"level":"info","message":"Tokens saved to file successfully","timestamp":"2025-06-20 16:12:50:1250"}
+{"level":"info","message":"Successfully obtained and set Google Calendar access tokens","timestamp":"2025-06-20 16:12:50:1250"}
+{"level":"http","message":"GET /favicon.ico","timestamp":"2025-06-20 16:12:50:1250"}
+{"level":"info","message":"WhatsApp service initialized","timestamp":"2025-06-20 16:12:54:1254"}
+{"level":"info","message":"Conversation service initialized with hourly cleanup","timestamp":"2025-06-20 16:12:54:1254"}
+{"level":"info","message":"Knowledge service initialized","timestamp":"2025-06-20 16:12:54:1254"}
+{"level":"info","message":"Loading saved tokens from file","timestamp":"2025-06-20 16:12:54:1254"}
+{"level":"info","message":"Calendar service initialized","timestamp":"2025-06-20 16:12:54:1254"}
+{"level":"info","message":"AI service initialized","timestamp":"2025-06-20 16:12:54:1254"}
+{"level":"debug","message":"AI function definitions configured","timestamp":"2025-06-20 16:12:54:1254"}
+{"level":"info","message":"Server running on port 3000 in development mode","timestamp":"2025-06-20 16:12:55:1255"}
+{"level":"info","message":"Logs directory created or already exists","timestamp":"2025-06-20 16:12:55:1255"}
+{"level":"http","message":"POST /api/test/ai","timestamp":"2025-06-20 16:13:05:135"}
+{"level":"info","message":"Creating new conversation for user: test-user","timestamp":"2025-06-20 16:13:05:135"}
+{"level":"debug","message":"Processing message for user test-user with 1 messages in history","timestamp":"2025-06-20 16:13:05:135"}
+{"level":"info","message":"Knowledge base query \"ola...\" returned 0 results","timestamp":"2025-06-20 16:13:08:138"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:13:08:138"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:13:10:1310"}
+{"level":"debug","message":"Detected intent: general_inquiry","timestamp":"2025-06-20 16:13:10:1310"}
+{"level":"http","message":"POST /api/test/ai","timestamp":"2025-06-20 16:13:17:1317"}
+{"level":"debug","message":"Processing message for user test-user with 2 messages in history","timestamp":"2025-06-20 16:13:17:1317"}
+{"level":"info","message":"Knowledge base query \"com quem eu falo?...\" returned 0 results","timestamp":"2025-06-20 16:13:19:1319"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:13:19:1319"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:13:21:1321"}
+{"level":"debug","message":"Detected intent: general_inquiry","timestamp":"2025-06-20 16:13:21:1321"}
+{"level":"http","message":"POST /api/test/ai","timestamp":"2025-06-20 16:13:31:1331"}
+{"level":"debug","message":"Processing message for user test-user with 3 messages in history","timestamp":"2025-06-20 16:13:31:1331"}
+{"level":"info","message":"Knowledge base query \"voce atende aonde...\" returned 0 results","timestamp":"2025-06-20 16:13:32:1332"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:13:32:1332"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:13:34:1334"}
+{"level":"debug","message":"Detected intent: general_inquiry","timestamp":"2025-06-20 16:13:34:1334"}
+{"level":"http","message":"POST /api/test/ai","timestamp":"2025-06-20 16:13:51:1351"}
+{"level":"debug","message":"Processing message for user test-user with 4 messages in history","timestamp":"2025-06-20 16:13:51:1351"}
+{"level":"info","message":"Knowledge base query \"quais servicos voces fazem?...\" returned 1 results","timestamp":"2025-06-20 16:13:52:1352"}
+{"level":"debug","message":"Found relevant knowledge for user query","timestamp":"2025-06-20 16:13:52:1352"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:13:52:1352"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:13:55:1355"}
+{"level":"debug","message":"Detected intent: general_inquiry","timestamp":"2025-06-20 16:13:55:1355"}
+{"level":"http","message":"POST /api/test/ai","timestamp":"2025-06-20 16:14:13:1413"}
+{"level":"debug","message":"Processing message for user test-user with 5 messages in history","timestamp":"2025-06-20 16:14:13:1413"}
+{"level":"info","message":"Knowledge base query \"qual foi minha ultima pergunta...\" returned 0 results","timestamp":"2025-06-20 16:14:15:1415"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:14:15:1415"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:14:16:1416"}
+{"level":"debug","message":"Detected intent: general_inquiry","timestamp":"2025-06-20 16:14:16:1416"}
+{"level":"http","message":"POST /api/test/ai","timestamp":"2025-06-20 16:14:29:1429"}
+{"level":"debug","message":"Processing message for user test-user with 6 messages in history","timestamp":"2025-06-20 16:14:29:1429"}
+{"level":"info","message":"Knowledge base query \"gostaria de fazer um clareamen...\" returned 1 results","timestamp":"2025-06-20 16:14:30:1430"}
+{"level":"debug","message":"Found relevant knowledge for user query","timestamp":"2025-06-20 16:14:30:1430"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:14:30:1430"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:14:31:1431"}
+{"level":"debug","message":"Detected intent: general_inquiry","timestamp":"2025-06-20 16:14:31:1431"}
+{"level":"http","message":"POST /api/test/ai","timestamp":"2025-06-20 16:14:54:1454"}
+{"level":"debug","message":"Processing message for user test-user with 7 messages in history","timestamp":"2025-06-20 16:14:54:1454"}
+{"level":"info","message":"Knowledge base query \"me chamo gustavo, 48996887736,...\" returned 0 results","timestamp":"2025-06-20 16:14:56:1456"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:14:56:1456"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:14:57:1457"}
+{"level":"info","message":"AI suggested function call: check_availability","timestamp":"2025-06-20 16:14:57:1457"}
+{"level":"debug","message":"Function arguments: {\"date\":\"2025-06-24\",\"duration\":60}","timestamp":"2025-06-20 16:14:57:1457"}
+{"level":"info","message":"Current date: 2025-06-20, current day: Friday, current time: 16:14","timestamp":"2025-06-20 16:14:57:1457"}
+{"level":"info","message":"Extracted appointment info:","timestamp":"2025-06-20 16:14:59:1459"}
+{"level":"info","message":"Getting available time slots for 2025-06-24 with duration 60 minutes","timestamp":"2025-06-20 16:14:59:1459"}
+{"level":"debug","message":"Found 0 busy slots for 2025-06-24","timestamp":"2025-06-20 16:14:59:1459"}
+{"level":"info","message":"Found 8 available slots out of 8 total slots for 2025-06-24","timestamp":"2025-06-20 16:14:59:1459"}
+{"level":"debug","message":"Processing message for user test-user with 9 messages in history","timestamp":"2025-06-20 16:14:59:1459"}
+{"level":"info","message":"Knowledge base query \"me chamo gustavo, 48996887736,...\" returned 0 results","timestamp":"2025-06-20 16:14:59:1459"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:14:59:1459"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:15:02:152"}
+{"level":"debug","message":"Detected intent: general_inquiry","timestamp":"2025-06-20 16:15:02:152"}
+{"level":"http","message":"POST /api/test/ai","timestamp":"2025-06-20 16:15:24:1524"}
+{"level":"debug","message":"Processing message for user test-user with 10 messages in history","timestamp":"2025-06-20 16:15:24:1524"}
+{"level":"info","message":"Knowledge base query \"as 14...\" returned 0 results","timestamp":"2025-06-20 16:15:25:1525"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:15:25:1525"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:15:28:1528"}
+{"level":"debug","message":"Detected intent: general_inquiry","timestamp":"2025-06-20 16:15:28:1528"}
+{"level":"http","message":"POST /api/test/ai","timestamp":"2025-06-20 16:15:42:1542"}
+{"level":"debug","message":"Processing message for user test-user with 11 messages in history","timestamp":"2025-06-20 16:15:42:1542"}
+{"level":"info","message":"Knowledge base query \"14 - 15...\" returned 0 results","timestamp":"2025-06-20 16:15:43:1543"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:15:43:1543"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:15:46:1546"}
+{"level":"debug","message":"Detected intent: general_inquiry","timestamp":"2025-06-20 16:15:46:1546"}
+{"level":"http","message":"POST /api/test/ai","timestamp":"2025-06-20 16:16:03:163"}
+{"level":"debug","message":"Processing message for user test-user with 12 messages in history","timestamp":"2025-06-20 16:16:03:163"}
+{"level":"info","message":"Knowledge base query \"pode ser as 15 entao...\" returned 0 results","timestamp":"2025-06-20 16:16:04:164"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:16:04:164"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:16:05:165"}
+{"level":"info","message":"AI suggested function call: schedule_appointment","timestamp":"2025-06-20 16:16:05:165"}
+{"level":"debug","message":"Function arguments: {\"customerName\":\"gustavo\",\"customerPhone\":\"48996887736\",\"eventType\":\"clareamento\",\"preferredDate\":\"2025-06-24\",\"preferredTimeSlot\":\"15:00-16:00\"}","timestamp":"2025-06-20 16:16:05:165"}
+{"level":"info","message":"Current date: 2025-06-20, current day: Friday, current time: 16:16","timestamp":"2025-06-20 16:16:05:165"}
+{"level":"info","message":"Extracted appointment info:","timestamp":"2025-06-20 16:16:07:167"}
+{"level":"info","message":"Scheduling appointment for gustavo, event type: clareamento","timestamp":"2025-06-20 16:16:07:167"}
+{"level":"debug","message":"Using customer's preferred date/time: 2025-06-24 15:00-16:00","timestamp":"2025-06-20 16:16:07:167"}
+{"level":"info","message":"Creating calendar event: clareamento with gustavo","timestamp":"2025-06-20 16:16:07:167"}
+{"level":"info","message":"Calendar event created successfully with ID: tvhkcfbnapl0kjmbmg3kq7oqt4","timestamp":"2025-06-20 16:16:08:168"}
+{"level":"info","message":"Appointment scheduled successfully with ID: tvhkcfbnapl0kjmbmg3kq7oqt4","timestamp":"2025-06-20 16:16:08:168"}
+{"level":"debug","message":"Processing message for user test-user with 14 messages in history","timestamp":"2025-06-20 16:16:08:168"}
+{"level":"info","message":"Knowledge base query \"pode ser as 15 entao...\" returned 0 results","timestamp":"2025-06-20 16:16:10:1610"}
+{"level":"debug","message":"Calling OpenAI API...","timestamp":"2025-06-20 16:16:10:1610"}
+{"level":"debug","message":"Received response from OpenAI API","timestamp":"2025-06-20 16:16:11:1611"}
+{"level":"debug","message":"Detected intent: general_inquiry","timestamp":"2025-06-20 16:16:11:1611"}
+{"level":"info","message":"WhatsApp service initialized","timestamp":"2025-06-20 16:18:57:1857"}
+{"level":"info","message":"Conversation service initialized with hourly cleanup","timestamp":"2025-06-20 16:18:57:1857"}
+{"level":"info","message":"Knowledge service initialized","timestamp":"2025-06-20 16:18:57:1857"}
+{"level":"info","message":"Loading saved tokens from file","timestamp":"2025-06-20 16:18:57:1857"}
+{"level":"info","message":"Calendar service initialized","timestamp":"2025-06-20 16:18:57:1857"}
+{"level":"info","message":"AI service initialized","timestamp":"2025-06-20 16:18:57:1857"}
+{"level":"debug","message":"AI function definitions configured","timestamp":"2025-06-20 16:18:57:1857"}
+{"level":"info","message":"Server running on port 3000 in development mode","timestamp":"2025-06-20 16:18:57:1857"}
+{"level":"info","message":"Logs directory created or already exists","timestamp":"2025-06-20 16:18:57:1857"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mWhatsApp service initialized\u001b[39m","timestamp":"2025-06-20 16:20:02:202"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mConversation service initialized with hourly cleanup\u001b[39m","timestamp":"2025-06-20 16:20:02:202"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mKnowledge service initialized\u001b[39m","timestamp":"2025-06-20 16:20:02:202"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mLoading saved tokens from file\u001b[39m","timestamp":"2025-06-20 16:20:02:202"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mCalendar service initialized\u001b[39m","timestamp":"2025-06-20 16:20:02:202"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mAI service initialized\u001b[39m","timestamp":"2025-06-20 16:20:02:202"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mAI function definitions configured\u001b[39m","timestamp":"2025-06-20 16:20:02:202"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mServer running on port 3000 in development mode\u001b[39m","timestamp":"2025-06-20 16:20:02:202"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mLogs directory created or already exists\u001b[39m","timestamp":"2025-06-20 16:20:02:202"}
+{"level":"info","message":"WhatsApp service initialized","timestamp":"2025-06-20 16:20:13:2013"}
+{"level":"info","message":"Conversation service initialized with hourly cleanup","timestamp":"2025-06-20 16:20:13:2013"}
+{"level":"info","message":"Knowledge service initialized","timestamp":"2025-06-20 16:20:13:2013"}
+{"level":"info","message":"Loading saved tokens from file","timestamp":"2025-06-20 16:20:13:2013"}
+{"level":"info","message":"Calendar service initialized","timestamp":"2025-06-20 16:20:13:2013"}
+{"level":"info","message":"AI service initialized","timestamp":"2025-06-20 16:20:13:2013"}
+{"level":"debug","message":"AI function definitions configured","timestamp":"2025-06-20 16:20:13:2013"}
+{"level":"info","message":"Server running on port 3000 in development mode","timestamp":"2025-06-20 16:20:13:2013"}
+{"level":"info","message":"Logs directory created or already exists","timestamp":"2025-06-20 16:20:13:2013"}

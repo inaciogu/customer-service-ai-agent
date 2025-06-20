@@ -1,0 +1,5 @@
+.env
+.cursor
+tokens.json
+node_modules
+dist

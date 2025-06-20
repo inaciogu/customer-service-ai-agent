@@ -1,0 +1,38 @@
+2025-06-18 17:58:44:5844 [31merror[39m: [31mError setting credentials: invalid_grant[39m
+2025-06-18 17:58:44:5844 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 17:59:10:5910 [31merror[39m: [31mError setting credentials: invalid_grant[39m
+2025-06-18 17:59:10:5910 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:00:54:054 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:00:54:054 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:01:32:132 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:01:32:132 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:10:16:1016 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:10:16:1016 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:12:09:129 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:12:09:129 [31merror[39m: [31mUnhandled error: invalid_request invalid_request[39m
+2025-06-18 18:12:37:1237 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:12:37:1237 [31merror[39m: [31mUnhandled error: invalid_request invalid_request[39m
+2025-06-18 18:13:14:1314 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:13:14:1314 [31merror[39m: [31mUnhandled error: invalid_request invalid_request[39m
+2025-06-18 18:13:56:1356 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:13:56:1356 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:18:36:1836 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:18:36:1836 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:20:11:2011 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:20:11:2011 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:20:57:2057 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:20:57:2057 [31merror[39m: [31mUnhandled error: invalid_request invalid_request[39m
+2025-06-18 18:25:38:2538 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:25:38:2538 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 18:35:38:3538 [31merror[39m: [31mError setting credentials:[39m
+2025-06-18 18:35:38:3538 [31merror[39m: [31mUnhandled error: invalid_grant invalid_grant[39m
+2025-06-18 19:25:35:2535 [31merror[39m: [31mError setting credentials: Code verifier not found. Please start the authorization flow again.[39m
+2025-06-18 19:25:35:2535 [31merror[39m: [31mUnhandled error in route handler: Code verifier not found. Please start the authorization flow again.[39m
+2025-06-18 19:25:35:2535 [31merror[39m: [31mUnhandled error: Code verifier not found. Please start the authorization flow again. Code verifier not found. Please start the authorization flow again.[39m
+2025-06-18 19:27:05:275 [31merror[39m: [31mError setting credentials: Code verifier not found. Please start the authorization flow again.[39m
+2025-06-18 19:27:05:275 [31merror[39m: [31mUnhandled error in route handler: Code verifier not found. Please start the authorization flow again.[39m
+2025-06-18 19:27:05:275 [31merror[39m: [31mUnhandled error: Code verifier not found. Please start the authorization flow again. Code verifier not found. Please start the authorization flow again.[39m
+2025-06-20 09:56:08:568 [31merror[39m: [31mError getting available time slots: Request had insufficient authentication scopes.[39m
+2025-06-20 09:56:08:568 [31merror[39m: [31mError parsing function arguments: Request had insufficient authentication scopes.[39m
+2025-06-20 10:01:14:114 [31merror[39m: [31mError getting available time slots: No access, refresh token, API key or refresh handler callback is set.[39m
+2025-06-20 10:01:14:114 [31merror[39m: [31mError parsing function arguments: No access, refresh token, API key or refresh handler callback is set.[39m
