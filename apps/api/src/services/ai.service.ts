@@ -228,11 +228,12 @@ class AIService {
         }
       }
       
+      const establishment = await getEstablishment(this.tenantId);
       // Prepare messages for the API call
       const messages: Message[] = [
         {
           role: 'system',
-          content: this.systemPrompt + `\nToday: ${new Date().toISOString().slice(0, 10)}\nEstablishment: ${getEstablishment(this.tenantId).name}\nEstablishment instructions: ${getEstablishment(this.tenantId).instructions}` + (knowledgeContext ? '\n\n' + knowledgeContext : ''),
+          content: this.systemPrompt + `\nToday: ${new Date().toISOString().slice(0, 10)}\nEstablishment: ${establishment.name}\nEstablishment instructions: ${establishment.instructions}` + (knowledgeContext ? '\n\n' + knowledgeContext : ''),
         },
         ...context.messages,
       ];
@@ -307,7 +308,7 @@ class AIService {
               const duration = parsedArgs.duration || 60;
               
               // Get available slots from calendar service
-              const availableSlots = await getCalendar(this.tenantId).getAvailableTimeSlots(
+              const availableSlots = await (await getCalendar(this.tenantId)).getAvailableTimeSlots(
                 date,
                 duration
               );
@@ -420,7 +421,7 @@ class AIService {
               
               try {
                 // Schedule the appointment
-                const event = await getCalendar(this.tenantId).scheduleAppointment(eventRequest);
+                const event = await (await getCalendar(this.tenantId)).scheduleAppointment(eventRequest);
                 
                 // Format confirmation details
                 const eventStartTime = new Date(event.start?.dateTime || '');

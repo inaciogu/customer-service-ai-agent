@@ -44,7 +44,7 @@ class WebhookController {
     }
     try {
       // Fail closed if the configured tenant no longer exists.
-      if (!getEstablishment(tenantId)) {
+      if (!(await getEstablishment(tenantId))) {
         res.sendStatus(403);
         return;
       }

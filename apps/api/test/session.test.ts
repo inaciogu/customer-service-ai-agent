@@ -120,10 +120,10 @@ test('two owners cannot read, overwrite or delete each other’s documents, prof
     .set('Cookie', cookie(b))
     .send({ title: 'x', content: 'y' })
     .expect(403);
-  writeIntegration(aid, 'whatsapp', { connectionId: 'only-a' });
-  expect(readIntegration(aid, 'whatsapp')).toEqual({ connectionId: 'only-a' });
-  expect(readIntegration(bid, 'whatsapp')).toBeUndefined();
-  expect(readIntegration(aid, 'google')).toBeUndefined();
+  await writeIntegration(aid, 'whatsapp', { connectionId: 'only-a' });
+  expect(await readIntegration(aid, 'whatsapp')).toEqual({ connectionId: 'only-a' });
+  expect(await readIntegration(bid, 'whatsapp')).toBeUndefined();
+  expect(await readIntegration(aid, 'google')).toBeUndefined();
   const start = await request(app)
     .post('/api/integrations/google/start')
     .set(headers(a))

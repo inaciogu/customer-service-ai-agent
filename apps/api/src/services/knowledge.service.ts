@@ -321,7 +321,7 @@ class LocalKnowledgeService {
     const queryWords = words(query);
     if (!queryWords.size) return [];
 
-    const results = listDocuments(this.tenantId)
+    const results = (await listDocuments(this.tenantId))
       .map((document) => {
         const documentWords = words(document.title + ' ' + document.content);
         const matched = [...queryWords].filter((word) => documentWords.has(word)).length;

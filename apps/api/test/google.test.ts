@@ -25,8 +25,9 @@ describe('Google Calendar authorization', () => {
   let service: CalendarService;
   let internals: any;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     service = new CalendarService('tenant-a');
+    await service.ready;
     internals = service as any;
     internals.auth.setCredentials({});
     jest.spyOn(internals, 'saveTokens').mockImplementation(() => undefined);
@@ -54,6 +55,7 @@ describe('Google Calendar authorization', () => {
 
   it('isolates authorization state and credentials for different establishments', async () => {
     const other = new CalendarService('tenant-b');
+    await other.ready;
     const state = new URL(service.getAuthUrl('same-session')).searchParams.get('state')!;
     await expect(other.setCredentials('code', state, 'same-session')).rejects.toThrow();
     expect(other.getStatus()).toBe('disconnected');
@@ -62,6 +64,7 @@ describe('Google Calendar authorization', () => {
 
   it('stores credentials under the establishment ID', async () => {
     const actual = new CalendarService('tenant-c');
+    await actual.ready;
     const privateService = actual as any;
     jest.spyOn(privateService, 'getVerifiedEmail').mockResolvedValue('c@example.com');
     jest
@@ -78,6 +81,7 @@ describe('Google Calendar authorization', () => {
 
   it('verifies account email with the access token from the current exchange', async () => {
     const another = new CalendarService('tenant-identity');
+    await another.ready;
     const privateService = another as any;
     const lookup = jest
       .fn()
@@ -87,11 +91,9 @@ describe('Google Calendar authorization', () => {
       return { userinfo: { get: lookup } };
     }) as any);
     try {
-      jest
-        .spyOn(privateService.auth, 'getToken')
-        .mockResolvedValue({
-          tokens: { access_token: 'new-account-access', refresh_token: 'refresh' },
-        });
+      jest.spyOn(privateService.auth, 'getToken').mockResolvedValue({
+        tokens: { access_token: 'new-account-access', refresh_token: 'refresh' },
+      });
       const state = new URL(another.getAuthUrl('session')).searchParams.get('state')!;
       await another.setCredentials('code', state, 'session');
       expect(another.getLabel()).toBe('selected@example.com');
@@ -148,15 +150,61 @@ describe('Google Calendar authorization', () => {
   });
 
   it('does not overwrite a newly connected account when an older refresh finishes', async () => {
-    internals.auth.setCredentials({ refresh_token: 'old', access_token: 'old-access', expiry_date: 1 });
+    internals.auth.setCredentials({
+      refresh_token: 'old',
+      access_token: 'old-access',
+      expiry_date: 1,
+    });
     let resolveRefresh: (value: unknown) => void = () => undefined;
-    jest.spyOn(internals, 'refreshGoogleTokens').mockImplementation(() => new Promise(resolve => { resolveRefresh = resolve; }));
+    jest.spyOn(internals, 'refreshGoogleTokens').mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveRefresh = resolve;
+        }),
+    );
     const refresh = service.refreshAccessToken();
-    internals.auth.setCredentials({ refresh_token: 'new', access_token: 'new-access', expiry_date: Date.now() + 100000 });
+    internals.auth.setCredentials({
+      refresh_token: 'new',
+      access_token: 'new-access',
+      expiry_date: Date.now() + 100000,
+    });
     resolveRefresh({ credentials: { access_token: 'stale', refresh_token: 'old' } });
     await expect(refresh).resolves.toBe(true);
     expect(internals.auth.credentials.refresh_token).toBe('new');
     expect(internals.saveTokens).not.toHaveBeenCalled();
+  });
+
+  it('serializes a delayed refresh write with a new account connection', async () => {
+    internals.auth.setCredentials({
+      refresh_token: 'old',
+      access_token: 'old-access',
+      expiry_date: 1,
+    });
+    jest
+      .spyOn(internals, 'refreshGoogleTokens')
+      .mockResolvedValue({ credentials: { access_token: 'renewed' } });
+    let release!: () => void;
+    internals.saveTokens.mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          release = resolve;
+        }),
+    );
+    const refresh = service.refreshAccessToken();
+    while (!release) await Promise.resolve();
+
+    const state = new URL(service.getAuthUrl('session')).searchParams.get('state')!;
+    jest.spyOn(internals.auth, 'getToken').mockResolvedValue({
+      tokens: { refresh_token: 'new', access_token: 'new-access' },
+    });
+    const reconnect = service.setCredentials('code', state, 'session');
+    release();
+    await Promise.all([refresh, reconnect]);
+    expect(internals.auth.credentials.refresh_token).toBe('new');
+    expect(internals.saveTokens).toHaveBeenLastCalledWith(
+      expect.objectContaining({ refresh_token: 'new' }),
+      'owner@example.com',
+    );
   });
 
   it('reports revoked credentials when Google rejects the refresh token', async () => {

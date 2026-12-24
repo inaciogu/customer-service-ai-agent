@@ -16,6 +16,14 @@ export class CalendarService {
   private attempts = new Map<string, OAuthAttempt>();
   private email?: string;
   private revoked = false;
+  private credentialWrites: Promise<unknown> = Promise.resolve();
+
+  private serializeCredentials<T>(operation: () => Promise<T>): Promise<T> {
+    const next = this.credentialWrites.then(operation, operation);
+    this.credentialWrites = next.catch(() => undefined);
+    return next;
+  }
+  readonly ready: Promise<void>;
 
   constructor(private readonly tenantId: string) {
     this.auth = new google.auth.OAuth2({
@@ -25,11 +33,11 @@ export class CalendarService {
     });
     this.calendar = google.calendar({ version: 'v3', auth: this.auth });
     this.calendarId = 'primary';
-    this.loadTokens();
+    this.ready = this.loadTokens();
   }
 
-  private loadTokens(): void {
-    const stored = readIntegration<{ tokens: Credentials; email?: string }>(
+  private async loadTokens(): Promise<void> {
+    const stored = await readIntegration<{ tokens: Credentials; email?: string }>(
       this.tenantId,
       'google',
     );
@@ -37,8 +45,11 @@ export class CalendarService {
     this.email = stored?.email;
   }
 
-  private saveTokens(tokens: typeof this.auth.credentials, email = this.email): void {
-    writeIntegration(this.tenantId, 'google', { tokens, email });
+  private async saveTokens(
+    tokens: typeof this.auth.credentials,
+    email = this.email,
+  ): Promise<void> {
+    await writeIntegration(this.tenantId, 'google', { tokens, email });
   }
 
   getLabel(): string | undefined {
@@ -114,10 +125,12 @@ export class CalendarService {
     // Query Google's authenticated userinfo endpoint using this exchange's access
     // token rather than the service's currently connected account.
     const email = await this.getVerifiedEmail(tokens);
-    this.saveTokens(tokens, email);
-    this.auth.setCredentials(tokens);
-    this.email = email;
-    this.revoked = false;
+    await this.serializeCredentials(async () => {
+      await this.saveTokens(tokens, email);
+      this.auth.setCredentials(tokens);
+      this.email = email;
+      this.revoked = false;
+    });
   }
 
   private async getVerifiedEmail(tokens: typeof this.auth.credentials): Promise<string> {
@@ -146,19 +159,22 @@ export class CalendarService {
     if (!previous.refresh_token) return false;
     try {
       const response = await this.refreshGoogleTokens(previous);
-      // A reconnect may have completed while the old token refresh was in flight.
-      if (this.auth.credentials !== previous) return this.isAuthenticated();
-      const tokens = {
-        ...previous,
-        ...response.credentials,
-        refresh_token: response.credentials.refresh_token || previous.refresh_token,
-      };
-      this.saveTokens(tokens);
-      this.auth.setCredentials(tokens);
-      this.revoked = false;
-      return true;
+      return await this.serializeCredentials(async () => {
+        // A reconnect may have completed while the old token refresh was in flight.
+        if (this.auth.credentials !== previous) return this.isAuthenticated();
+        const tokens = {
+          ...previous,
+          ...response.credentials,
+          refresh_token: response.credentials.refresh_token || previous.refresh_token,
+        };
+        await this.saveTokens(tokens);
+        this.auth.setCredentials(tokens);
+        this.revoked = false;
+        return true;
+      });
     } catch (error: any) {
-      if (this.auth.credentials === previous && error?.response?.data?.error === 'invalid_grant') this.revoked = true;
+      if (this.auth.credentials === previous && error?.response?.data?.error === 'invalid_grant')
+        this.revoked = true;
       logger.warn('Could not refresh Google Calendar credentials');
       return false;
     }
@@ -463,12 +479,18 @@ export class CalendarService {
 }
 
 const instances = new Map<string, CalendarService>();
-export function getCalendar(tenantId: string): CalendarService {
+export async function getCalendar(tenantId: string): Promise<CalendarService> {
   if (!tenantId) throw new Error('Missing tenant');
   let service = instances.get(tenantId);
   if (!service) {
     service = new CalendarService(tenantId);
     instances.set(tenantId, service);
   }
-  return service;
+  try {
+    await service.ready;
+    return service;
+  } catch (error) {
+    if (instances.get(tenantId) === service) instances.delete(tenantId);
+    throw error;
+  }
 }

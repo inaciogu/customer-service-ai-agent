@@ -62,10 +62,14 @@ app.use(
   }),
 );
 app.use('/gateway', router);
-const tenantA = createEstablishment('A', 'a@example.org', 'fake')!;
-const tenantB = createEstablishment('B', 'b@example.org', 'fake')!;
-writeIntegration(tenantA, 'whatsapp', { connectionId: 'conn_A' });
-writeIntegration(tenantB, 'whatsapp', { connectionId: 'conn_B' });
+let tenantA: string;
+let tenantB: string;
+beforeAll(async () => {
+  tenantA = (await createEstablishment('A', 'a@example.org', 'fake'))!;
+  tenantB = (await createEstablishment('B', 'b@example.org', 'fake'))!;
+  await writeIntegration(tenantA, 'whatsapp', { connectionId: 'conn_A' });
+  await writeIntegration(tenantB, 'whatsapp', { connectionId: 'conn_B' });
+});
 const event = (id: string, tenant = tenantA, connection = 'conn_A'): GatewayEvent => ({
   id,
   type: 'message.received',
@@ -159,14 +163,14 @@ test('network retry reuses stored answer and idempotency key without rerunning A
   jest.restoreAllMocks();
 });
 
-test('interrupted model call is held and blocks later messages only for that sender', () => {
+test('interrupted model call is held and blocks later messages only for that sender', async () => {
   const a = event('evt_uncertain');
   const b = event('evt_later');
   const c = event('evt_other_sender', tenantB, 'conn_B');
-  enqueueGatewayEvent(a, JSON.stringify(a));
-  enqueueGatewayEvent(b, JSON.stringify(b));
-  enqueueGatewayEvent(c, JSON.stringify(c));
-  expect(markGatewayEventProcessing(a.id)).toBe(true);
-  recoverGatewayEvents();
-  expect(nextGatewayEvent()?.id).toBe(c.id);
+  await enqueueGatewayEvent(a, JSON.stringify(a));
+  await enqueueGatewayEvent(b, JSON.stringify(b));
+  await enqueueGatewayEvent(c, JSON.stringify(c));
+  expect(await markGatewayEventProcessing(a.id)).toBe(true);
+  await recoverGatewayEvents();
+  expect((await nextGatewayEvent())?.id).toBe(c.id);
 });

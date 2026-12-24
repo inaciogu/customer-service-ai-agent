@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: customer-service-ai-agent
+    runtime: node
+    plan: free
+    region: virginia
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: INTEGRATION_ENCRYPTION_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: WHATSAPP_GATEWAY_URL
+        value: https://idg-wpp-gateway.onrender.com
+      - key: WHATSAPP_GATEWAY_API_KEY
+        sync: false
+      - key: WHATSAPP_GATEWAY_WEBHOOK_SECRET
+        sync: false

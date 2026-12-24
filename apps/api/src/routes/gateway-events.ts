@@ -26,7 +26,7 @@ const eventSchema = z
   })
   .strict();
 
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
   const secret = config.gateway.webhookSecret;
   const raw = (req as Request & { rawBody?: Buffer }).rawBody;
   const timestamp = req.get('X-Gateway-Timestamp') || '';
@@ -56,8 +56,8 @@ router.post('/', (req, res) => {
   }
   const event = parsed.data;
   try {
-    getEstablishment(event.external_customer_id);
-    const state = readIntegration<{ connectionId?: string }>(
+    await getEstablishment(event.external_customer_id);
+    const state = await readIntegration<{ connectionId?: string }>(
       event.external_customer_id,
       'whatsapp',
     );
@@ -65,16 +65,19 @@ router.post('/', (req, res) => {
       res.sendStatus(403);
       return;
     }
-    const outcome = enqueueGatewayEvent(event, raw.toString('utf8'));
+    const outcome = await enqueueGatewayEvent(event, raw.toString('utf8'));
     if (outcome === 'conflict') {
       res.sendStatus(409);
       return;
     }
     res.sendStatus(202);
+    const { wakeGatewayWorker } =
+      require('../services/gateway-messages') as typeof import('../services/gateway-messages');
+    wakeGatewayWorker();
   } catch {
     // Unknown tenants are rejected. Database failures return retryable status.
     try {
-      getEstablishment(event.external_customer_id);
+      await getEstablishment(event.external_customer_id);
     } catch {
       res.sendStatus(403);
       return;

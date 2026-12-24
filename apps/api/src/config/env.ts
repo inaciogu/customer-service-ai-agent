@@ -11,6 +11,7 @@ const defaultChatModel = 'gpt-6-luna';
 const configSchema = z.object({
   port: z.string().transform((val) => parseInt(val, 10)),
   environment: z.enum(['development', 'production', 'test']).default('development'),
+  databaseUrl: z.string().optional(),
   dataDirectory: z.string(),
   encryptionKey: z
     .string()
@@ -59,6 +60,7 @@ const configSchema = z.object({
 const config = {
   port: process.env.PORT || '3000',
   environment: process.env.NODE_ENV || 'development',
+  databaseUrl: process.env.DATABASE_URL || undefined,
   dataDirectory: path.resolve(__dirname, '../../../../', process.env.DATA_DIRECTORY || '.data'),
   encryptionKey: process.env.INTEGRATION_ENCRYPTION_KEY || undefined,
   legacyTenantId: process.env.LEGACY_TENANT_ID || '',

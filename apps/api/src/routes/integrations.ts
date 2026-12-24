@@ -60,7 +60,7 @@ router.use(
     '/integrations',
     '/auth/google/callback',
   ],
-  (req, res, next) => {
+  async (req, res, next) => {
     res.set('Cache-Control', 'no-store');
     res.set('Referrer-Policy', 'no-referrer');
     if (
@@ -71,26 +71,26 @@ router.use(
       return;
     }
     const id = req.headers.cookie?.match(/(?:^|;\s*)agent_session=([a-f0-9]{64})(?:;|$)/)?.[1];
-    const owner = id && storage.findSession(id);
+    const owner = id && (await storage.findSession(id));
     if (owner) Object.assign(res.locals, { sessionId: id, tenantId: owner.id, email: owner.email });
     next();
   },
 );
 
-function signIn(res: Response, tenantId: string, email: string) {
-  if (res.locals.sessionId) storage.closeSession(res.locals.sessionId);
-  const id = storage.openSession(tenantId, lifetime);
+async function signIn(res: Response, tenantId: string, email: string) {
+  if (res.locals.sessionId) await storage.closeSession(res.locals.sessionId);
+  const id = await storage.openSession(tenantId, lifetime);
   res.cookie('agent_session', id, { ...cookieOptions, maxAge: lifetime }).json({
     authenticated: true,
     email,
-    establishment: storage.getEstablishment(tenantId),
+    establishment: await storage.getEstablishment(tenantId),
   });
 }
-router.get('/session', (_req, res) => {
+router.get('/session', async (_req, res) => {
   const { tenantId, email } = res.locals;
   res.json(
     tenantId
-      ? { authenticated: true, email, establishment: storage.getEstablishment(tenantId) }
+      ? { authenticated: true, email, establishment: await storage.getEstablishment(tenantId) }
       : { authenticated: false },
   );
 });
@@ -103,12 +103,12 @@ router.post('/register', limitAuth, async (req, res) => {
   const { email, password, name: businessName } = input.data;
   const salt = randomBytes(16).toString('hex');
   const hash = (await derive(password, salt)).toString('hex');
-  const id = storage.createEstablishment(businessName, email, salt + ':' + hash);
+  const id = await storage.createEstablishment(businessName, email, salt + ':' + hash);
   if (!id) {
     res.sendStatus(409);
     return;
   }
-  signIn(res, id, email);
+  await signIn(res, id, email);
 });
 router.post('/session', limitAuth, async (req, res) => {
   const input = credentials.safeParse(req.body);
@@ -117,17 +117,17 @@ router.post('/session', limitAuth, async (req, res) => {
     return;
   }
   const { email, password } = input.data;
-  const owner = storage.lookupOwner(email);
+  const owner = await storage.lookupOwner(email);
   const [salt, hash] = owner?.hash.split(':') ?? [randomBytes(16).toString('hex'), ''];
   const candidate = await derive(password, salt);
   if (!owner || !timingSafeEqual(candidate, Buffer.from(hash, 'hex'))) {
     res.sendStatus(401);
     return;
   }
-  signIn(res, owner.id, email);
+  await signIn(res, owner.id, email);
 });
-router.delete('/session', (_req, res) => {
-  if (res.locals.sessionId) storage.closeSession(res.locals.sessionId);
+router.delete('/session', async (_req, res) => {
+  if (res.locals.sessionId) await storage.closeSession(res.locals.sessionId);
   res.clearCookie('agent_session', cookieOptions).sendStatus(204);
 });
 
@@ -148,20 +148,24 @@ router.use(
   ['/integrations', '/establishment', '/documents', '/test', '/knowledge'],
   requireSession,
 );
-router.put('/establishment', (req, res) => {
+router.put('/establishment', async (req, res) => {
   const input = profile.safeParse(req.body);
   if (!input.success) {
     res.sendStatus(400);
     return;
   }
   res.json(
-    storage.updateEstablishment(res.locals.tenantId, input.data.name, input.data.instructions),
+    await storage.updateEstablishment(
+      res.locals.tenantId,
+      input.data.name,
+      input.data.instructions,
+    ),
   );
 });
-router.get('/documents', (_req, res) => {
-  res.json(storage.listDocuments(res.locals.tenantId));
+router.get('/documents', async (_req, res) => {
+  res.json(await storage.listDocuments(res.locals.tenantId));
 });
-router.post('/documents', (req, res) => {
+router.post('/documents', async (req, res) => {
   const input = document.safeParse(req.body);
   if (!input.success) {
     res.sendStatus(400);
@@ -169,10 +173,10 @@ router.post('/documents', (req, res) => {
   }
   res
     .status(201)
-    .json(storage.addDocument(res.locals.tenantId, input.data.title, input.data.content));
+    .json(await storage.addDocument(res.locals.tenantId, input.data.title, input.data.content));
 });
-router.delete('/documents/:id', (req, res) => {
-  res.sendStatus(storage.deleteDocument(res.locals.tenantId, req.params.id) ? 204 : 404);
+router.delete('/documents/:id', async (req, res) => {
+  res.sendStatus((await storage.deleteDocument(res.locals.tenantId, req.params.id)) ? 204 : 404);
 });
 router.use('/integrations/google', google);
 router.use('/integrations/whatsapp', whatsapp);

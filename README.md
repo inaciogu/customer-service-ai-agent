@@ -38,6 +38,10 @@ The system is built with a modular architecture:
 4. Run `npm run dev` and open [the dashboard](http://localhost:5173). Select **Criar conta** to register an establishment with an email address and password.
 5. For a single-server build, run `npm run build` followed by `npm start`. Express serves both the dashboard and API on port 3000 by default.
 
+## Render deployment
+
+Use the root `render.yaml` with a dedicated Neon PostgreSQL database. Set `DATABASE_URL` to its TLS connection string, and provide a stable 64-character hexadecimal `INTEGRATION_ENCRYPTION_KEY`. The app initializes the tables before serving traffic. Render Free has ephemeral local storage, so the app refuses to start there without PostgreSQL. See [messaging setup](docs/gateway-messaging.md) for the remaining secrets. Run the API tests against a fresh disposable database by setting `TEST_DATABASE_URL`. Tests ignore `DATABASE_URL`.
+
 ## Environment Variables
 
 See `env.example` for required environment variables.

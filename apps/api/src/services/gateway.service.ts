@@ -66,11 +66,11 @@ export class GatewayService {
   }
 
   private async read(): Promise<State> {
-    return readIntegration<State>(this.tenantId, 'whatsapp') || {};
+    return (await readIntegration<State>(this.tenantId, 'whatsapp')) || {};
   }
 
   private async write(state: State): Promise<void> {
-    writeIntegration(this.tenantId, 'whatsapp', state);
+    await writeIntegration(this.tenantId, 'whatsapp', state);
   }
 
   private async request<T>(

@@ -1,6 +1,7 @@
 import express from 'express';
 import config from './config/env';
 import integrations from './routes/integrations';
+import { initializeStorage } from './storage';
 import gatewayEvents from './routes/gateway-events';
 import logger from './utils/logger';
 import path from 'path';
@@ -41,19 +42,17 @@ app.use((req, res, next) => {
   next();
 });
 
-if (
+const messagingEnabled = Boolean(
   config.gateway.webhookSecret &&
-  config.gateway.url &&
-  config.gateway.apiKey &&
-  config.openai.apiKey
-) {
+    config.gateway.url &&
+    config.gateway.apiKey &&
+    config.openai.apiKey,
+);
+if (messagingEnabled) {
   if (config.gateway.webhookSecret === config.gateway.apiKey) {
     throw new Error('Use a separate signing secret for gateway webhooks');
   }
   app.use('/api/webhooks/gateway', gatewayEvents);
-  const { startGatewayWorker } =
-    require('./services/gateway-messages') as typeof import('./services/gateway-messages');
-  startGatewayWorker();
 } else {
   app.post('/api/webhooks/gateway', (_req, res) => {
     res.sendStatus(503);
@@ -67,6 +66,12 @@ app.get('/api/health', (_req, res) => {
 
 if (config.openai.apiKey) {
   const agentRoutes = require('./routes').default;
+  // Do not expose a billable testing endpoint on a publicly registered deployment.
+  if (config.environment === 'production') {
+    app.all('/api/test/ai', (_req, res) => {
+      res.sendStatus(404);
+    });
+  }
   app.use('/api', agentRoutes);
 } else {
   logger.warn('Agent routes disabled until OpenAI is configured');
@@ -82,6 +87,18 @@ app.use((err: Error, req: express.Request, res: express.Response, next: express.
 
 // Start server
 const PORT = config.port;
-app.listen(PORT, () => {
-  logger.info(`Server running on port ${PORT} in ${config.environment} mode`);
+async function start() {
+  await initializeStorage();
+  if (messagingEnabled) {
+    const { startGatewayWorker } = await import('./services/gateway-messages');
+    await startGatewayWorker();
+  }
+  app.listen(PORT, () => {
+    logger.info(`Server running on port ${PORT} in ${config.environment} mode`);
+  });
+}
+
+start().catch(() => {
+  logger.error('Could not initialize database or message worker');
+  process.exit(1);
 });

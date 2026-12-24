@@ -3,15 +3,15 @@ import { getCalendar } from '../services/calendar.service';
 
 const router = Router();
 
-router.get('/', (_req, res) => {
-  const calendarService = getCalendar(res.locals.tenantId);
+router.get('/', async (_req, res) => {
+  const calendarService = await getCalendar(res.locals.tenantId);
   res
     .set('Cache-Control', 'no-store')
     .json({ status: calendarService.getStatus(), label: calendarService.getLabel() });
 });
 
-router.post('/start', (_req, res) => {
-  const calendarService = getCalendar(res.locals.tenantId);
+router.post('/start', async (_req, res) => {
+  const calendarService = await getCalendar(res.locals.tenantId);
   if (calendarService.getStatus() === 'unconfigured') {
     res.status(503).json({ error: 'Google Calendar is not configured' });
     return;
@@ -34,7 +34,7 @@ export async function googleCallback(req: Request, res: Response): Promise<void>
     return;
   }
   try {
-    const calendarService = getCalendar(res.locals.tenantId);
+    const calendarService = await getCalendar(res.locals.tenantId);
     if (typeof error === 'string') {
       calendarService.cancelAttempt(state, res.locals.sessionId);
       res.redirect(error === 'access_denied' ? '/?google=cancelled' : '/?google=error');

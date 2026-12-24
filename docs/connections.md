@@ -2,7 +2,7 @@
 
 ## Account model
 
-One Express API and SQLite database serve multiple establishments. Registration creates an owner account and one establishment with a server-generated UUID. Each email owns one establishment. Sign in with email and password. The connected Google account can use a different email. Inviting staff, verifying the login email and resetting passwords are outside this version.
+One Express API and a shared database serve multiple establishments. Registration creates an owner account and one establishment with a server-generated UUID. Each email owns one establishment. Sign in with email and password. The connected Google account can use a different email. Inviting staff, verifying the login email and resetting passwords are outside this version.
 
 The API hashes passwords with scrypt and stores a digest of each eight-hour session cookie. On each scoped request, the API resolves the establishment from the session. The dashboard also sends `X-Establishment-Id` so that an old tab cannot update the new owner's account after a login change. That header never grants access. Logout invalidates the current session and leaves the provider grants in place.
 
@@ -26,13 +26,13 @@ React opens Embedded Signup from a user click. The owner selects their business 
 
 ### Assistant and knowledge
 
-Set `OPENAI_API_KEY` for the authenticated test route. The agent uses the establishment's instructions, local documents, conversations and Google account. The dashboard edits local SQLite documents with lexical retrieval. Optional Pinecone search and CRUD use `PINECONE_API_KEY`, `PINECONE_INDEX` and the namespace `tenant-<establishment UUID>`.
+Set `OPENAI_API_KEY` for the assistant. The authenticated AI test route is disabled in production. The agent uses the establishment's instructions, local documents, conversations and Google account. The dashboard edits database documents with lexical retrieval. Optional Pinecone search and CRUD use `PINECONE_API_KEY`, `PINECONE_INDEX` and the namespace `tenant-<establishment UUID>`.
 
 Legacy direct messaging requires `LEGACY_TENANT_ID`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN` and `WHATSAPP_APP_SECRET` in addition to OpenAI. Only signed Meta events for that phone are processed for the configured establishment. Leave these unset for a gateway-only setup.
 
 ## Deployment and existing installations
 
-Use one API process, persistent storage at `DATA_DIRECTORY` (default `.data`) and HTTPS with `NODE_ENV=production`. SQLite stores accounts, instructions, local documents, sessions and encrypted provider records. Google tokens and gateway references use AES-256-GCM with the establishment and provider bound to each record. Production requires a stable `INTEGRATION_ENCRYPTION_KEY` generated with `openssl rand -hex 32`. Store it outside the database and back it up separately. Development creates a local key when none is provided. Protect the whole data directory, including database backups. Use a SQLite-aware backup for the WAL database. In-memory conversations and pending Google authorization attempts reset on restart.
+Use one API process and HTTPS with `NODE_ENV=production`. On Render set `DATABASE_URL` to a separate Neon PostgreSQL database using TLS. The API initializes the schema in a transaction before listening. Without a database URL, development uses SQLite at `DATA_DIRECTORY` (default `.data`). Existing SQLite data is not imported into PostgreSQL automatically. The database stores accounts, instructions, local documents, sessions and encrypted provider records. Google tokens and gateway references use AES-256-GCM with the establishment and provider bound to each record. Production requires a stable `INTEGRATION_ENCRYPTION_KEY` generated with `openssl rand -hex 32`. Store it outside the database and back it up separately. Development creates a local key when none is provided. Protect the whole data directory, including database backups. Use a SQLite-aware backup for the WAL database. In-memory conversations and pending Google authorization attempts reset on restart.
 
 Existing single-installation credentials in `tokens.json` and `.connections/` have no trustworthy owner mapping and are ignored. Register the intended owner and reauthorize the providers. If a number is already bound to a different external customer in the gateway, reconcile ownership there before onboarding it under its new UUID. Reindex old unscoped Pinecone documents in the correct tenant namespace after verifying ownership.
 
