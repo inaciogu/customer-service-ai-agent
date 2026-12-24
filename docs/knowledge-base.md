@@ -61,7 +61,7 @@ The Knowledge Base exposes the following RESTful API endpoints:
 | GET    | /api/knowledge/search | Search the knowledge base |
 | GET    | /api/knowledge/types/:type | Get all documents of a specific type |
 
-All endpoints require authentication with an API key using the `x-api-key` header.
+The dashboard manages local documents at `/api/documents`. These are searched by matching words within the current establishment. This guide covers the optional Pinecone API, which uses a separate namespace per establishment. All endpoints require an authenticated session. Supply the current establishment ID on writes to reject requests from a stale tab.
 
 ## Flow Diagram
 
@@ -108,7 +108,7 @@ The AI service leverages the knowledge base in two ways:
 ```bash
 curl -X POST http://localhost:3000/api/knowledge/documents \
   -H "Content-Type: application/json" \
-  -H "x-api-key: your_api_key" \
+  -b cookies.txt -H "X-Establishment-Id: $ESTABLISHMENT_ID" \
   -d '{
     "title": "Return Policy",
     "content": "Customers can return products within 30 days of purchase with a valid receipt. Refunds are processed within 5-7 business days.",
@@ -120,7 +120,7 @@ curl -X POST http://localhost:3000/api/knowledge/documents \
 
 ```bash
 curl -X GET "http://localhost:3000/api/knowledge/search?query=return%20policy&type=POLICY" \
-  -H "x-api-key: your_api_key"
+  -b cookies.txt -H "X-Establishment-Id: $ESTABLISHMENT_ID"
 ```
 
 ## Best Practices

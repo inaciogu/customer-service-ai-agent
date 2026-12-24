@@ -1,0 +1,474 @@
+import { google, calendar_v3 } from 'googleapis';
+import config from '../config/env';
+import { CalendarEvent, CalendarTimeSlot, CalendarEventRequest } from '../interfaces/calendar';
+import { OAuth2Client, CodeChallengeMethod, Credentials } from 'google-auth-library';
+import logger from '../utils/logger';
+import crypto from 'crypto';
+import { readIntegration, writeIntegration } from '../storage';
+
+type OAuthAttempt = { sessionId: string; verifier: string; expiresAt: number };
+type CalendarStatus = 'connected' | 'disconnected' | 'unconfigured' | 'revoked';
+
+export class CalendarService {
+  private calendar: calendar_v3.Calendar;
+  private calendarId: string;
+  private auth: OAuth2Client;
+  private attempts = new Map<string, OAuthAttempt>();
+  private email?: string;
+  private revoked = false;
+
+  constructor(private readonly tenantId: string) {
+    this.auth = new google.auth.OAuth2({
+      clientId: config.googleCalendar.clientId,
+      clientSecret: config.googleCalendar.clientSecret,
+      redirectUri: config.googleCalendar.redirectUrl,
+    });
+    this.calendar = google.calendar({ version: 'v3', auth: this.auth });
+    this.calendarId = 'primary';
+    this.loadTokens();
+  }
+
+  private loadTokens(): void {
+    const stored = readIntegration<{ tokens: Credentials; email?: string }>(
+      this.tenantId,
+      'google',
+    );
+    if (stored?.tokens) this.auth.setCredentials(stored.tokens);
+    this.email = stored?.email;
+  }
+
+  private saveTokens(tokens: typeof this.auth.credentials, email = this.email): void {
+    writeIntegration(this.tenantId, 'google', { tokens, email });
+  }
+
+  getLabel(): string | undefined {
+    return this.email;
+  }
+
+  getStatus(): CalendarStatus {
+    if (
+      !config.googleCalendar.clientId ||
+      !config.googleCalendar.clientSecret ||
+      !config.googleCalendar.redirectUrl
+    ) {
+      return 'unconfigured';
+    }
+    if (this.revoked) return 'revoked';
+    return this.auth.credentials.refresh_token || this.isAuthenticated()
+      ? 'connected'
+      : 'disconnected';
+  }
+
+  getAuthUrl(sessionId: string): string {
+    if (this.getStatus() === 'unconfigured') throw new Error('Google Calendar is not configured');
+    const now = Date.now();
+    for (const [key, attempt] of this.attempts) {
+      if (attempt.expiresAt <= now) this.attempts.delete(key);
+    }
+    const state = crypto.randomBytes(32).toString('base64url');
+    const verifier = crypto.randomBytes(64).toString('base64url');
+    const challenge = crypto.createHash('sha256').update(verifier).digest('base64url');
+    this.attempts.set(state, { sessionId, verifier, expiresAt: now + 10 * 60 * 1000 });
+    return this.auth.generateAuthUrl({
+      access_type: 'offline',
+      scope: [
+        'openid',
+        'email',
+        'https://www.googleapis.com/auth/calendar.events',
+        'https://www.googleapis.com/auth/calendar.freebusy',
+      ],
+      state,
+      code_challenge: challenge,
+      code_challenge_method: 'S256' as CodeChallengeMethod,
+      prompt: 'select_account consent',
+    });
+  }
+
+  private consumeAttempt(state: string, sessionId: string): OAuthAttempt {
+    const attempt = this.attempts.get(state);
+    if (!attempt || attempt.expiresAt <= Date.now() || attempt.sessionId !== sessionId) {
+      if (attempt && attempt.expiresAt <= Date.now()) this.attempts.delete(state);
+      throw new Error('Invalid or expired authorization attempt');
+    }
+    this.attempts.delete(state);
+    return attempt;
+  }
+
+  cancelAttempt(state: string, sessionId: string): void {
+    this.consumeAttempt(state, sessionId);
+  }
+
+  async setCredentials(code: string, state: string, sessionId: string): Promise<void> {
+    const attempt = this.consumeAttempt(state, sessionId);
+    const { tokens } = await this.auth.getToken({ code, codeVerifier: attempt.verifier });
+    const granted = tokens.scope?.split(' ');
+    if (
+      granted &&
+      !granted.includes('https://www.googleapis.com/auth/calendar') &&
+      (!granted.includes('https://www.googleapis.com/auth/calendar.events') ||
+        !granted.includes('https://www.googleapis.com/auth/calendar.freebusy'))
+    ) {
+      throw new Error('Required Calendar permissions were not granted');
+    }
+    if (!tokens.refresh_token) throw new Error('Google did not return a refresh token');
+    // Query Google's authenticated userinfo endpoint using this exchange's access
+    // token rather than the service's currently connected account.
+    const email = await this.getVerifiedEmail(tokens);
+    this.saveTokens(tokens, email);
+    this.auth.setCredentials(tokens);
+    this.email = email;
+    this.revoked = false;
+  }
+
+  private async getVerifiedEmail(tokens: typeof this.auth.credentials): Promise<string> {
+    const candidate = new google.auth.OAuth2({
+      clientId: config.googleCalendar.clientId,
+      clientSecret: config.googleCalendar.clientSecret,
+    });
+    candidate.setCredentials(tokens);
+    const info = await google.oauth2({ version: 'v2', auth: candidate }).userinfo.get();
+    if (!info.data.email || info.data.verified_email !== true)
+      throw new Error('Google account email could not be verified');
+    return info.data.email;
+  }
+
+  private async refreshGoogleTokens(credentials: Credentials) {
+    const candidate = new google.auth.OAuth2({
+      clientId: config.googleCalendar.clientId,
+      clientSecret: config.googleCalendar.clientSecret,
+    });
+    candidate.setCredentials({ ...credentials });
+    return candidate.refreshAccessToken();
+  }
+
+  async refreshAccessToken(): Promise<boolean> {
+    const previous = this.auth.credentials;
+    if (!previous.refresh_token) return false;
+    try {
+      const response = await this.refreshGoogleTokens(previous);
+      // A reconnect may have completed while the old token refresh was in flight.
+      if (this.auth.credentials !== previous) return this.isAuthenticated();
+      const tokens = {
+        ...previous,
+        ...response.credentials,
+        refresh_token: response.credentials.refresh_token || previous.refresh_token,
+      };
+      this.saveTokens(tokens);
+      this.auth.setCredentials(tokens);
+      this.revoked = false;
+      return true;
+    } catch (error: any) {
+      if (this.auth.credentials === previous && error?.response?.data?.error === 'invalid_grant') this.revoked = true;
+      logger.warn('Could not refresh Google Calendar credentials');
+      return false;
+    }
+  }
+  /**
+   * Create a new event in Google Calendar
+   * @param event Event details
+   * @returns Promise with created event
+   */
+  async createEvent(event: CalendarEvent): Promise<calendar_v3.Schema$Event> {
+    try {
+      // Ensure token is valid before making API call
+      await this.ensureValidToken();
+
+      logger.info(`Creating calendar event: ${event.summary}`);
+      const response = await this.calendar.events.insert({
+        calendarId: this.calendarId,
+        requestBody: event as calendar_v3.Schema$Event,
+        sendUpdates: 'all', // Send notifications to attendees
+      });
+
+      logger.info(`Calendar event created successfully with ID: ${response.data.id}`);
+      return response.data;
+    } catch (error) {
+      logger.error('Error creating calendar event');
+      throw error;
+    }
+  }
+
+  /**
+   * Check availability for a specific date and time range
+   * @param date Date to check in YYYY-MM-DD format
+   * @param startTime Start time in HH:MM format
+   * @param endTime End time in HH:MM format
+   * @param timeZone Time zone
+   * @returns Promise with boolean indicating availability
+   */
+  async checkAvailability(
+    date: string,
+    startTime: string,
+    endTime: string,
+    timeZone = 'America/New_York',
+  ): Promise<boolean> {
+    const startDateTime = new Date(`${date}T${startTime}`);
+    const endDateTime = new Date(`${date}T${endTime}`);
+
+    logger.debug(`Checking calendar availability for ${date} from ${startTime} to ${endTime}`);
+
+    try {
+      // Ensure token is valid before making API call
+      await this.ensureValidToken();
+
+      const response = await this.calendar.freebusy.query({
+        requestBody: {
+          timeMin: startDateTime.toISOString(),
+          timeMax: endDateTime.toISOString(),
+          timeZone,
+          items: [{ id: this.calendarId }],
+        },
+      });
+
+      const busySlots = response.data.calendars?.[this.calendarId]?.busy || [];
+      const isAvailable = busySlots.length === 0;
+
+      logger.debug(
+        `Availability check result for ${date} ${startTime}-${endTime}: ${isAvailable ? 'Available' : 'Busy'}`,
+      );
+      return isAvailable;
+    } catch (error) {
+      logger.error('Error checking calendar availability');
+      throw error;
+    }
+  }
+
+  /**
+   * Get available time slots for a specific date
+   * @param date Date to check in YYYY-MM-DD format
+   * @param duration Duration of the appointment in minutes
+   * @param startHour Business hours start (24h format)
+   * @param endHour Business hours end (24h format)
+   * @param timeZone Time zone
+   * @returns Promise with array of available time slots
+   */
+  async getAvailableTimeSlots(
+    date: string,
+    duration = 60,
+    startHour = 9,
+    endHour = 17,
+    timeZone = 'America/New_York',
+  ): Promise<CalendarTimeSlot[]> {
+    const startDateTime = new Date(`${date}T${String(startHour).padStart(2, '0')}:00:00`);
+    const endDateTime = new Date(`${date}T${String(endHour).padStart(2, '0')}:00:00`);
+
+    logger.info(`Getting available time slots for ${date} with duration ${duration} minutes`);
+
+    try {
+      // Ensure token is valid before making API call
+      await this.ensureValidToken();
+
+      // Get busy periods
+      const response = await this.calendar.freebusy.query({
+        requestBody: {
+          timeMin: startDateTime.toISOString(),
+          timeMax: endDateTime.toISOString(),
+          timeZone,
+          items: [{ id: this.calendarId }],
+        },
+      });
+
+      const busySlots = response.data.calendars?.[this.calendarId]?.busy || [];
+      logger.debug(`Found ${busySlots.length} busy slots for ${date}`);
+
+      // Generate all possible time slots
+      const slots: CalendarTimeSlot[] = [];
+      const slotInterval = duration; // in minutes
+      let currentSlot = new Date(startDateTime);
+
+      while (currentSlot < endDateTime) {
+        const slotStart = new Date(currentSlot);
+        currentSlot.setMinutes(currentSlot.getMinutes() + slotInterval);
+
+        if (currentSlot > endDateTime) {
+          break;
+        }
+
+        const slotEnd = new Date(currentSlot);
+        let isAvailable = true;
+
+        // Check if slot overlaps with any busy period
+        for (const busy of busySlots) {
+          const busyStart = new Date(busy.start as string);
+          const busyEnd = new Date(busy.end as string);
+
+          if (
+            (slotStart >= busyStart && slotStart < busyEnd) ||
+            (slotEnd > busyStart && slotEnd <= busyEnd) ||
+            (slotStart <= busyStart && slotEnd >= busyEnd)
+          ) {
+            isAvailable = false;
+            break;
+          }
+        }
+
+        slots.push({
+          startTime: slotStart.toISOString(),
+          endTime: slotEnd.toISOString(),
+          available: isAvailable,
+        });
+      }
+
+      // Filter only available slots
+      const availableSlots = slots.filter((slot) => slot.available);
+      logger.info(
+        `Found ${availableSlots.length} available slots out of ${slots.length} total slots for ${date}`,
+      );
+
+      return availableSlots;
+    } catch (error) {
+      logger.error('Error getting available time slots');
+      throw error;
+    }
+  }
+
+  /**
+   * Schedule an appointment based on customer request
+   * @param request Customer appointment request
+   * @returns Promise with created event
+   */
+  async scheduleAppointment(request: CalendarEventRequest): Promise<calendar_v3.Schema$Event> {
+    try {
+      // Ensure token is valid before making API call
+      await this.ensureValidToken();
+
+      logger.info(
+        `Scheduling appointment for ${request.customerName}, event type: ${request.eventType}`,
+      );
+
+      // Parse date and time
+      let startDateTime: Date;
+      let endDateTime: Date;
+
+      if (request.preferredDate && request.preferredTimeSlot) {
+        const [startTime, endTime] = request.preferredTimeSlot.split('-');
+        startDateTime = new Date(`${request.preferredDate}T${startTime.trim()}`);
+        endDateTime = new Date(`${request.preferredDate}T${endTime.trim()}`);
+        logger.debug(
+          `Using customer's preferred date/time: ${request.preferredDate} ${request.preferredTimeSlot}`,
+        );
+      } else {
+        // Default to current time + 1 day at noon if no preference
+        startDateTime = new Date();
+        startDateTime.setDate(startDateTime.getDate() + 1);
+        startDateTime.setHours(12, 0, 0, 0);
+
+        endDateTime = new Date(startDateTime);
+        endDateTime.setMinutes(endDateTime.getMinutes() + (request.duration || 60));
+        logger.debug(`Using default date/time: ${startDateTime.toISOString()}`);
+      }
+
+      // Create event object
+      const event: CalendarEvent = {
+        summary: `${request.eventType} with ${request.customerName}`,
+        description: request.notes
+          ? `Phone: ${request.customerPhone}\n\nNotes: ${request.notes}`
+          : `Phone: ${request.customerPhone}`,
+        start: {
+          dateTime: startDateTime.toISOString(),
+          timeZone: 'America/New_York',
+        },
+        end: {
+          dateTime: endDateTime.toISOString(),
+          timeZone: 'America/New_York',
+        },
+        attendees: [
+          {
+            email: request.customerEmail || 'customer@example.com',
+            name: request.customerName,
+          },
+        ],
+        reminders: {
+          useDefault: false,
+          overrides: [
+            { method: 'email', minutes: 60 },
+            { method: 'popup', minutes: 10 },
+          ],
+        },
+      };
+
+      const createdEvent = await this.createEvent(event);
+      logger.info(`Appointment scheduled successfully with ID: ${createdEvent.id}`);
+
+      return createdEvent;
+    } catch (error) {
+      logger.error('Error scheduling appointment');
+      throw error;
+    }
+  }
+
+  /**
+   * Get upcoming events for the next n days
+   * @param days Number of days to look ahead
+   * @returns Promise with list of events
+   */
+  async getUpcomingEvents(days = 7): Promise<calendar_v3.Schema$Event[]> {
+    const now = new Date();
+    const future = new Date();
+    future.setDate(future.getDate() + days);
+
+    logger.info(`Getting upcoming events for the next ${days} days`);
+
+    try {
+      // Ensure token is valid before making API call
+      await this.ensureValidToken();
+
+      const response = await this.calendar.events.list({
+        calendarId: this.calendarId,
+        timeMin: now.toISOString(),
+        timeMax: future.toISOString(),
+        singleEvents: true,
+        orderBy: 'startTime',
+      });
+
+      const events = response.data.items || [];
+      logger.info(`Found ${events.length} upcoming events`);
+
+      return events;
+    } catch (error) {
+      logger.error('Error getting upcoming events');
+      throw error;
+    }
+  }
+
+  /**
+   * Verifica se o cliente está autenticado com o Google Calendar
+   * @returns Verdadeiro se autenticado, falso caso contrário
+   */
+  isAuthenticated(): boolean {
+    return !!(
+      this.auth.credentials &&
+      this.auth.credentials.access_token &&
+      (this.auth.credentials.expiry_date === undefined ||
+        (this.auth.credentials.expiry_date && this.auth.credentials.expiry_date > Date.now()))
+    );
+  }
+
+  /**
+   * Verifica e atualiza o token se necessário antes de fazer chamadas à API
+   */
+  private async ensureValidToken(): Promise<void> {
+    if (!this.isAuthenticated()) {
+      if (this.auth.credentials && this.auth.credentials.refresh_token) {
+        logger.debug('Access token expired, refreshing...');
+        const refreshed = await this.refreshAccessToken();
+        if (!refreshed) {
+          throw new Error('Failed to refresh access token and no valid token available');
+        }
+      } else {
+        throw new Error('Not authenticated with Google Calendar and no refresh token available');
+      }
+    }
+  }
+}
+
+const instances = new Map<string, CalendarService>();
+export function getCalendar(tenantId: string): CalendarService {
+  if (!tenantId) throw new Error('Missing tenant');
+  let service = instances.get(tenantId);
+  if (!service) {
+    service = new CalendarService(tenantId);
+    instances.set(tenantId, service);
+  }
+  return service;
+}

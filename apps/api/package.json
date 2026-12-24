@@ -1,0 +1,53 @@
+{
+  "name": "ai-agent-cs",
+  "version": "1.0.0",
+  "description": "AI Customer Service Agent with WhatsApp and Google Calendar integration",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node dist/index.js",
+    "dev": "nodemon src/index.ts",
+    "build": "tsc",
+    "lint": "eslint . --ext .ts",
+    "test": "jest --runInBand"
+  },
+  "keywords": [
+    "ai",
+    "customer-service",
+    "whatsapp",
+    "calendar",
+    "agent"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@pinecone-database/pinecone": "^6.1.4",
+    "axios": "^1.22.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "google-auth-library": "^11.4.1",
+    "googleapis": "^191.0.0",
+    "openai": "^6.49.0",
+    "winston": "^3.19.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.20.8",
+    "@types/supertest": "^7.2.1",
+    "eslint": "^8.57.1",
+    "jest": "^29.7.0",
+    "nodemon": "3.1.11",
+    "supertest": "^7.3.2",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node"
+  }
+}

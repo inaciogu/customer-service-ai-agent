@@ -173,7 +173,7 @@ classDiagram
 
 ## Security Considerations
 
-1. **API Authentication**: All knowledge base endpoints are secured with API key authentication
+1. **API Authentication**: Knowledge base endpoints use the authenticated owner session and isolate data by establishment
 2. **Environment Variables**: Sensitive configuration is stored in environment variables
 3. **Error Handling**: Robust error handling to prevent information leakage
 4. **Input Validation**: Validation of all user inputs to prevent injection attacks

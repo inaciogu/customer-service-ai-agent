@@ -4,11 +4,13 @@ This document describes the appointment scheduling flow implemented in the AI cu
 
 ## Overview
 
+Both Chat Completions calls default to `gpt-6-luna` with reasoning disabled. Set `OPENAI_MODEL` and `OPENAI_EXTRACTION_MODEL` independently. The extraction call uses a strict JSON schema and omits null fields from the internal result.
+
 The system is designed to efficiently process appointment requests, using a specialized LLM to extract important information from user messages and providing appropriate contextual responses.
 
 ## Main Components
 
-1. **Specialized LLM for Extraction**: A specialized language model (GPT-3.5 Turbo) is used to extract relevant information from user messages, such as:
+1. **Specialized LLM for Extraction**: A specialized language model (OPENAI_EXTRACTION_MODEL) is used to extract relevant information from user messages, such as:
    - Customer name
    - Phone number
    - Customer email
@@ -18,7 +20,7 @@ The system is designed to efficiently process appointment requests, using a spec
    - Additional notes
    - Message language
 
-2. **Context Enrichment**: The extracted information is added to the conversation context, allowing the main AI (GPT-4o-mini) to generate more relevant and personalized responses.
+2. **Context Enrichment**: The extracted information is added to the conversation context, allowing the main AI (OPENAI_MODEL) to generate more relevant and personalized responses.
 
 3. **Enriched Function Calls**: Function calls are enriched with the extracted information, ensuring that even when the model doesn't explicitly identify all details, the system can fill in the gaps.
 
@@ -29,8 +31,8 @@ The system is designed to efficiently process appointment requests, using a spec
 ```mermaid
 sequenceDiagram
     participant U as User
-    participant AI1 as Main AI (GPT-4o-mini)
-    participant AI2 as Specialized AI (GPT-3.5)
+    participant AI1 as Main AI (OPENAI_MODEL)
+    participant AI2 as Specialized AI (OPENAI_EXTRACTION_MODEL)
     participant CA as Calendar Service
     participant KS as Knowledge Service
 
@@ -55,7 +57,7 @@ sequenceDiagram
 
 ## Implemented Improvements
 
-1. **Extraction with Specialized AI**: We implemented a specialized LLM (GPT-3.5 Turbo) to extract appointment information, offering:
+1. **Extraction with Specialized AI**: We implemented a specialized LLM (OPENAI_EXTRACTION_MODEL) to extract appointment information, offering:
    - Greater accuracy in entity identification
    - Ability to understand complex temporal expressions
    - Automatic language detection
@@ -83,7 +85,7 @@ sequenceDiagram
 
 2. **Language Detection**: The specialized LLM automatically detects the language used by the user and includes this information in the extracted data.
 
-3. **Response in User's Language**: The main LLM (GPT-4o-mini) uses the language information to generate responses in the same language used by the user.
+3. **Response in User's Language**: The main LLM (OPENAI_MODEL) uses the language information to generate responses in the same language used by the user.
 
 4. **Prompt Roles**: 
    - The specialized LLM receives two prompts with "system" role:

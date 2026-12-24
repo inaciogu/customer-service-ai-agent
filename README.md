@@ -2,6 +2,10 @@
 
 A powerful WhatsApp-based AI customer service agent with Google Calendar integration and knowledge base capabilities.
 
+## Connection dashboard
+
+The npm workspaces are `apps/api` (Express) and `apps/web` (React). The dashboard manages Google Calendar and WhatsApp Business Coexistence for multiple establishments, each with its own owner account, instructions and knowledge base. See the [implementation plan, provider setup and pilot checklist](docs/connections.md).
+
 ## Features
 
 - **WhatsApp Integration:** Seamless communication with customers via WhatsApp Business API
@@ -28,18 +32,35 @@ The system is built with a modular architecture:
 
 ## Setup
 
-1. Clone the repository
-2. Install dependencies: `npm install`
-3. Create a `.env` file based on `.env.example`
-4. Run the development server: `npm run dev`
+1. Use Node.js 22.13 or newer and clone the repository
+2. Install dependencies: `npm ci`
+3. Copy `env.example` to `.env` at the root. Configure the providers you want to use.
+4. Run `npm run dev` and open [the dashboard](http://localhost:5173). Select **Criar conta** to register an establishment with an email address and password.
+5. For a single-server build, run `npm run build` followed by `npm start`. Express serves both the dashboard and API on port 3000 by default.
 
 ## Environment Variables
 
-See `.env.example` for required environment variables.
+See `env.example` for required environment variables.
 
 ## API Endpoints
 
-### WhatsApp Webhook
+### Establishment management
+- `POST /api/register` creates an owner and establishment. `GET /api/session` returns the current identity.
+- `PUT /api/establishment` updates the name and assistant instructions.
+- `GET /api/documents`, `POST /api/documents` and `DELETE /api/documents/:id` manage local knowledge.
+- Use a session cookie and send `X-Establishment-Id` from the current session on scoped writes, with `Content-Type: application/json`. This includes integration, vector knowledge and test API writes.
+
+### Connections
+- `GET /api/session`, `POST /api/session`, `DELETE /api/session` manage the dashboard session.
+- `GET /api/integrations/{google|whatsapp}` reads connection status.
+- `POST /api/integrations/google/start` replaces the public calendar auth redirect. Google returns to `GET /api/auth/google/callback`.
+- `POST /api/integrations/whatsapp/start` and `POST /api/integrations/whatsapp/complete` use the external gateway.
+
+### Gateway messaging
+
+The gateway delivers signed text events to `POST /api/webhooks/gateway`. The assistant replies through the original WhatsApp Business connection. See [setup, routing and recovery](docs/gateway-messaging.md).
+
+### Direct WhatsApp Webhook
 - `GET /api/webhook`: Verification endpoint for WhatsApp Business API
 - `POST /api/webhook`: Receives messages from WhatsApp
 
@@ -74,4 +95,4 @@ MIT
 
 ## Contributors
 
-- Your Name <your.email@example.com> 
+- Your Name <your.email@example.com>

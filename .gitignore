@@ -3,3 +3,9 @@
 tokens.json
 node_modules
 dist
+.connections/
+apps/api/logs/
+*.tsbuildinfo
+tokens.json.*
+.data/
+*.sqlite*
