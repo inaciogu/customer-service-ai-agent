@@ -41,4 +41,12 @@ export interface CalendarEventRequest {
   preferredTimeSlot?: string;
   duration?: number; // in minutes
   notes?: string;
-} 
+  channel?: 'web';
+}
+
+/** A booking the customer can fix by choosing another time; nothing was created. */
+export class BookingError extends Error {
+  constructor(public readonly code: 'time_required' | 'slot_unavailable') {
+    super(code);
+  }
+}

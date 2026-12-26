@@ -844,3 +844,38 @@ textarea:focus-visible {
     padding: 21px;
   }
 }
+
+/* Website chat settings */
+.widget-icon {
+  background: #edf6ef;
+}
+.modal .widget-form {
+  margin-top: 14px;
+}
+.widget-form .checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.widget-form .checkbox-row input {
+  width: 17px;
+  height: 17px;
+  accent-color: #2e7950;
+}
+.widget-form input[type='color'] {
+  width: 70px;
+  height: 40px;
+  padding: 4px;
+  cursor: pointer;
+}
+.widget-form .field-hint {
+  color: #788b7d;
+}
+.widget-form .snippet {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  word-break: break-all;
+}
+.widget-form .copy-button {
+  align-self: flex-start;
+}

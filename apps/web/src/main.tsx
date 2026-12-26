@@ -8,8 +8,10 @@ import {
   type Establishment,
   type Session,
   type SignupSession,
+  type WidgetSettings,
 } from './api';
 import { AccountPanel } from './AccountPanel';
+import { WidgetCard } from './WidgetCard';
 import { launchEmbeddedSignup, loadMetaSdk } from './embedded-signup';
 import './styles.css';
 
@@ -103,6 +105,7 @@ function App() {
   const [loginBusy, setLoginBusy] = useState(false);
   const [google, setGoogle] = useState<Connection>();
   const [whatsapp, setWhatsapp] = useState<Connection>();
+  const [widget, setWidget] = useState<WidgetSettings>();
   const [prepared, setPrepared] = useState<Prepared>();
   const [preparing, setPreparing] = useState(false);
   const [signupOpen, setSignupOpen] = useState(false);
@@ -118,6 +121,7 @@ function App() {
     const results = await Promise.allSettled([
       api<Connection>('/api/integrations/google'),
       api<Connection>('/api/integrations/whatsapp'),
+      api<WidgetSettings>('/api/integrations/widget'),
     ]);
     if (version !== accountVersion.current) return;
     if (results[0].status === 'fulfilled') {
@@ -135,6 +139,7 @@ function App() {
       }
     }
     if (results[1].status === 'fulfilled') setWhatsapp(results[1].value);
+    if (results[2].status === 'fulfilled') setWidget(results[2].value);
     if (results.some((result) => result.status === 'rejected'))
       setNotice({
         type: 'error',
@@ -153,6 +158,7 @@ function App() {
       setSignupOpen(false);
       setGoogle(undefined);
       setWhatsapp(undefined);
+      setWidget(undefined);
       setAuthenticated(false);
       setNotice({ type: 'error', text: 'Sua sessão expirou. Entre novamente.' });
     };
@@ -291,6 +297,7 @@ function App() {
     setSignupOpen(false);
     setGoogle(undefined);
     setWhatsapp(undefined);
+    setWidget(undefined);
     setAuthenticated(false);
     setNotice(undefined);
   }
@@ -375,8 +382,8 @@ function App() {
     setBusy(undefined);
     abort.current = null;
   }
-  const connected = [google, whatsapp].filter((item) => item?.status === 'connected').length;
-  const countLabel = `${connected} de 2 conectadas`;
+  const connected = [google, whatsapp, widget].filter((item) => item?.status === 'connected').length;
+  const countLabel = `${connected} de 3 conectadas`;
 
   return (
     <div className="app-shell">
@@ -602,6 +609,14 @@ function App() {
                     </button>
                   </div>
                 </article>
+                {identity?.establishment && (
+                  <WidgetCard
+                    key={identity.establishment.id}
+                    widget={widget}
+                    status={<Status connection={widget} />}
+                    onSave={setWidget}
+                  />
+                )}
               </div>
               {identity?.establishment && (
                 <AccountPanel

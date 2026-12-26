@@ -11,8 +11,7 @@ import {
   saveGatewayReply,
 } from '../storage';
 import { GatewayError, getGateway } from './gateway.service';
-import { getConversations } from './conversation.service';
-import { getAI } from './ai.service';
+import { answerMessage } from './reply';
 import logger from '../utils/logger';
 
 let timer: NodeJS.Timeout | undefined;
@@ -46,18 +45,10 @@ export async function processOneGatewayEvent(): Promise<boolean> {
     return true;
   }
   let reply = event.reply;
-  const conversationId = `${event.connection_id}:${event.sender}`;
   if (event.status === 'pending') {
     if (!(await markGatewayEventProcessing(event.id))) return true;
     try {
-      const conversations = getConversations(event.tenant_id);
-      const context = conversations.addUserMessage(conversationId, event.text);
-      const response = await getAI(event.tenant_id).processMessage(context);
-      if (!response.content || Array.from(response.content).length > 4096)
-        throw new Error('Invalid response');
-      reply = response.content;
-      if (!(await saveGatewayReply(event.id, reply))) throw new Error('Could not save response');
-      conversations.addAssistantMessage(conversationId, reply, response.intent);
+      reply = await answerMessage(event, (answer) => saveGatewayReply(event.id, answer));
     } catch {
       await markGatewayEventUncertain(event.id);
       logger.error(`Gateway message processing requires review (event ${event.id})`);

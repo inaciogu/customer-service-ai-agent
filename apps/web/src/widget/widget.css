@@ -1,0 +1,221 @@
+:root {
+  color-scheme: normal;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #202923;
+  background: transparent;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+button,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+h1,
+p {
+  margin: 0;
+}
+button:focus-visible,
+textarea:focus-visible,
+.log:focus-visible {
+  outline: 3px solid #1d5fd1;
+  outline-offset: -3px;
+}
+.launcher {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  background: var(--color);
+  color: var(--on-color);
+}
+/* The ring sits inside colored surfaces, because the iframe clips anything outside. */
+.launcher:focus-visible,
+header button:focus-visible {
+  outline-color: var(--on-color);
+  outline-offset: -6px;
+}
+.panel {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 12px 12px 16px;
+  background: var(--color);
+  color: var(--on-color);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+h1 {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.header-button {
+  flex: none;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.header-button.close {
+  min-width: 34px;
+  font-size: 24px;
+  line-height: 1;
+  text-decoration: none;
+}
+.log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: #f7f8f5;
+}
+.exchange {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bubble {
+  max-width: 85%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bubble.assistant {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid #e2e8e1;
+}
+.bubble.visitor {
+  align-self: flex-end;
+  background: var(--color);
+  color: var(--on-color);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.problem {
+  align-self: flex-end;
+  font-size: 12px;
+  color: #8a3b1f;
+}
+.problem button {
+  border: 0;
+  padding: 2px 4px;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.typing {
+  display: flex;
+  gap: 4px;
+  padding: 14px 13px;
+}
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #67786c;
+  animation: typing 1.2s infinite;
+}
+.typing i:nth-of-type(2) {
+  animation-delay: 0.2s;
+}
+.typing i:nth-of-type(3) {
+  animation-delay: 0.4s;
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+.notice {
+  padding: 8px 16px;
+  background: #fff1eb;
+  color: #8a3b1f;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.notice:empty {
+  padding: 0;
+}
+form {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  padding: 12px;
+  border-top: 1px solid #e2e8e1;
+}
+textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  padding: 9px 11px;
+  border: 1px solid #b9c6ba;
+  border-radius: 10px;
+  /* Smaller text makes iOS zoom the page on focus. */
+  font-size: 16px;
+  line-height: 1.4;
+}
+.send {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  background: var(--color);
+  color: var(--on-color);
+  font-size: 13px;
+  font-weight: 700;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

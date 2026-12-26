@@ -1,5 +1,13 @@
 export type ConnectionStatus = 'connected' | 'disconnected' | 'unconfigured' | 'revoked';
 export type Connection = { status: ConnectionStatus; label?: string };
+export type WidgetSettings = Connection & {
+  key?: string;
+  enabled: boolean;
+  domains: string[];
+  title: string;
+  greeting: string;
+  color: string;
+};
 export type SignupSession = {
   id: string;
   expires_at: string;

@@ -1,8 +1,14 @@
 import { google, calendar_v3 } from 'googleapis';
 import config from '../config/env';
-import { CalendarEvent, CalendarTimeSlot, CalendarEventRequest } from '../interfaces/calendar';
+import {
+  BookingError,
+  CalendarEvent,
+  CalendarTimeSlot,
+  CalendarEventRequest,
+} from '../interfaces/calendar';
 import { OAuth2Client, CodeChallengeMethod, Credentials } from 'google-auth-library';
 import logger from '../utils/logger';
+import { businessTimezone, zonedTimeToUtc } from '../utils/time';
 import crypto from 'crypto';
 import { readIntegration, writeIntegration } from '../storage';
 
@@ -21,6 +27,14 @@ export class CalendarService {
   private serializeCredentials<T>(operation: () => Promise<T>): Promise<T> {
     const next = this.credentialWrites.then(operation, operation);
     this.credentialWrites = next.catch(() => undefined);
+    return next;
+  }
+  private bookings: Promise<unknown> = Promise.resolve();
+
+  // The availability check and the insert must not interleave with another booking.
+  private serializeBookings<T>(operation: () => Promise<T>): Promise<T> {
+    const next = this.bookings.then(operation, operation);
+    this.bookings = next.catch(() => undefined);
     return next;
   }
   readonly ready: Promise<void>;
@@ -184,7 +198,10 @@ export class CalendarService {
    * @param event Event details
    * @returns Promise with created event
    */
-  async createEvent(event: CalendarEvent): Promise<calendar_v3.Schema$Event> {
+  async createEvent(
+    event: CalendarEvent,
+    sendUpdates: 'all' | 'none' = 'all',
+  ): Promise<calendar_v3.Schema$Event> {
     try {
       // Ensure token is valid before making API call
       await this.ensureValidToken();
@@ -193,7 +210,7 @@ export class CalendarService {
       const response = await this.calendar.events.insert({
         calendarId: this.calendarId,
         requestBody: event as calendar_v3.Schema$Event,
-        sendUpdates: 'all', // Send notifications to attendees
+        sendUpdates, // 'all' sends notifications to attendees
       });
 
       logger.info(`Calendar event created successfully with ID: ${response.data.id}`);
@@ -202,6 +219,26 @@ export class CalendarService {
       logger.error('Error creating calendar event');
       throw error;
     }
+  }
+
+  /** Busy periods in a range. Fails rather than reporting an unreadable calendar as free. */
+  private async busyPeriods(
+    start: Date,
+    end: Date,
+    timeZone: string,
+  ): Promise<calendar_v3.Schema$TimePeriod[]> {
+    const response = await this.calendar.freebusy.query({
+      requestBody: {
+        timeMin: start.toISOString(),
+        timeMax: end.toISOString(),
+        timeZone,
+        items: [{ id: this.calendarId }],
+      },
+    });
+    // Only one calendar is requested, whichever id Google uses for it in the answer.
+    const [calendar] = Object.values(response.data.calendars ?? {});
+    if (!calendar || calendar.errors?.length) throw new Error('Calendar availability is unknown');
+    return calendar.busy ?? [];
   }
 
   /**
@@ -216,10 +253,10 @@ export class CalendarService {
     date: string,
     startTime: string,
     endTime: string,
-    timeZone = 'America/New_York',
+    timeZone = businessTimezone(),
   ): Promise<boolean> {
-    const startDateTime = new Date(`${date}T${startTime}`);
-    const endDateTime = new Date(`${date}T${endTime}`);
+    const startDateTime = zonedTimeToUtc(date, startTime, timeZone);
+    const endDateTime = zonedTimeToUtc(date, endTime, timeZone);
 
     logger.debug(`Checking calendar availability for ${date} from ${startTime} to ${endTime}`);
 
@@ -227,16 +264,7 @@ export class CalendarService {
       // Ensure token is valid before making API call
       await this.ensureValidToken();
 
-      const response = await this.calendar.freebusy.query({
-        requestBody: {
-          timeMin: startDateTime.toISOString(),
-          timeMax: endDateTime.toISOString(),
-          timeZone,
-          items: [{ id: this.calendarId }],
-        },
-      });
-
-      const busySlots = response.data.calendars?.[this.calendarId]?.busy || [];
+      const busySlots = await this.busyPeriods(startDateTime, endDateTime, timeZone);
       const isAvailable = busySlots.length === 0;
 
       logger.debug(
@@ -263,10 +291,10 @@ export class CalendarService {
     duration = 60,
     startHour = 9,
     endHour = 17,
-    timeZone = 'America/New_York',
+    timeZone = businessTimezone(),
   ): Promise<CalendarTimeSlot[]> {
-    const startDateTime = new Date(`${date}T${String(startHour).padStart(2, '0')}:00:00`);
-    const endDateTime = new Date(`${date}T${String(endHour).padStart(2, '0')}:00:00`);
+    const startDateTime = zonedTimeToUtc(date, `${startHour}:00`, timeZone);
+    const endDateTime = zonedTimeToUtc(date, `${endHour}:00`, timeZone);
 
     logger.info(`Getting available time slots for ${date} with duration ${duration} minutes`);
 
@@ -275,16 +303,7 @@ export class CalendarService {
       await this.ensureValidToken();
 
       // Get busy periods
-      const response = await this.calendar.freebusy.query({
-        requestBody: {
-          timeMin: startDateTime.toISOString(),
-          timeMax: endDateTime.toISOString(),
-          timeZone,
-          items: [{ id: this.calendarId }],
-        },
-      });
-
-      const busySlots = response.data.calendars?.[this.calendarId]?.busy || [];
+      const busySlots = await this.busyPeriods(startDateTime, endDateTime, timeZone);
       logger.debug(`Found ${busySlots.length} busy slots for ${date}`);
 
       // Generate all possible time slots
@@ -294,7 +313,7 @@ export class CalendarService {
 
       while (currentSlot < endDateTime) {
         const slotStart = new Date(currentSlot);
-        currentSlot.setMinutes(currentSlot.getMinutes() + slotInterval);
+        currentSlot = new Date(currentSlot.getTime() + slotInterval * 60_000);
 
         if (currentSlot > endDateTime) {
           break;
@@ -338,12 +357,29 @@ export class CalendarService {
     }
   }
 
+  /** The requested period. A slot without an end time uses the duration (60 minutes by default). */
+  private requestedPeriod(request: CalendarEventRequest, timeZone: string) {
+    const { preferredDate, preferredTimeSlot, duration } = request;
+    if (!preferredDate || !preferredTimeSlot) throw new BookingError('time_required');
+    const [startTime, endTime] = preferredTimeSlot.split(/[-–]/);
+    const start = zonedTimeToUtc(preferredDate, startTime, timeZone);
+    const end = endTime?.trim()
+      ? zonedTimeToUtc(preferredDate, endTime, timeZone)
+      : new Date(start.getTime() + (duration || 60) * 60_000);
+    // Also rejects invalid dates, whose comparison is always false.
+    if (!(end > start)) throw new BookingError('time_required');
+    return { start, end };
+  }
+
   /**
    * Schedule an appointment based on customer request
    * @param request Customer appointment request
    * @returns Promise with created event
    */
   async scheduleAppointment(request: CalendarEventRequest): Promise<calendar_v3.Schema$Event> {
+    const timeZone = businessTimezone();
+    const { start: startDateTime, end: endDateTime } = this.requestedPeriod(request, timeZone);
+
     try {
       // Ensure token is valid before making API call
       await this.ensureValidToken();
@@ -352,48 +388,31 @@ export class CalendarService {
         `Scheduling appointment for ${request.customerName}, event type: ${request.eventType}`,
       );
 
-      // Parse date and time
-      let startDateTime: Date;
-      let endDateTime: Date;
-
-      if (request.preferredDate && request.preferredTimeSlot) {
-        const [startTime, endTime] = request.preferredTimeSlot.split('-');
-        startDateTime = new Date(`${request.preferredDate}T${startTime.trim()}`);
-        endDateTime = new Date(`${request.preferredDate}T${endTime.trim()}`);
-        logger.debug(
-          `Using customer's preferred date/time: ${request.preferredDate} ${request.preferredTimeSlot}`,
-        );
-      } else {
-        // Default to current time + 1 day at noon if no preference
-        startDateTime = new Date();
-        startDateTime.setDate(startDateTime.getDate() + 1);
-        startDateTime.setHours(12, 0, 0, 0);
-
-        endDateTime = new Date(startDateTime);
-        endDateTime.setMinutes(endDateTime.getMinutes() + (request.duration || 60));
-        logger.debug(`Using default date/time: ${startDateTime.toISOString()}`);
-      }
+      // Web visitors are anonymous: never let them make Google email an arbitrary address.
+      const web = request.channel === 'web';
+      const description = [
+        `Phone: ${request.customerPhone}`,
+        web && request.customerEmail ? `Email: ${request.customerEmail}` : '',
+        request.notes ? `\nNotes: ${request.notes}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
 
       // Create event object
       const event: CalendarEvent = {
         summary: `${request.eventType} with ${request.customerName}`,
-        description: request.notes
-          ? `Phone: ${request.customerPhone}\n\nNotes: ${request.notes}`
-          : `Phone: ${request.customerPhone}`,
+        description,
         start: {
           dateTime: startDateTime.toISOString(),
-          timeZone: 'America/New_York',
+          timeZone,
         },
         end: {
           dateTime: endDateTime.toISOString(),
-          timeZone: 'America/New_York',
+          timeZone,
         },
-        attendees: [
-          {
-            email: request.customerEmail || 'customer@example.com',
-            name: request.customerName,
-          },
-        ],
+        ...(!web && request.customerEmail
+          ? { attendees: [{ email: request.customerEmail, name: request.customerName }] }
+          : {}),
         reminders: {
           useDefault: false,
           overrides: [
@@ -403,12 +422,17 @@ export class CalendarService {
         },
       };
 
-      const createdEvent = await this.createEvent(event);
+      const createdEvent = await this.serializeBookings(async () => {
+        const busy = await this.busyPeriods(startDateTime, endDateTime, timeZone);
+        if (busy.length) throw new BookingError('slot_unavailable');
+        return this.createEvent(event, web ? 'none' : 'all');
+      });
       logger.info(`Appointment scheduled successfully with ID: ${createdEvent.id}`);
 
       return createdEvent;
     } catch (error) {
-      logger.error('Error scheduling appointment');
+      if (error instanceof BookingError) logger.info('Requested appointment time is not available');
+      else logger.error('Error scheduling appointment');
       throw error;
     }
   }

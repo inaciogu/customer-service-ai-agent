@@ -13,6 +13,11 @@ services:
         value: "24"
       - key: NODE_ENV
         value: production
+      - key: BUSINESS_TIMEZONE
+        value: America/Sao_Paulo
+      # Verify after deploying that req.ip is the visitor's address, not a proxy's.
+      - key: TRUST_PROXY_HOPS
+        value: "1"
       - key: DATABASE_URL
         sync: false
       - key: INTEGRATION_ENCRYPTION_KEY

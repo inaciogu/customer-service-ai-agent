@@ -102,6 +102,12 @@ sequenceDiagram
    - Tries to convert invalid formats to the correct format
    - Logs warnings when formatting problems are encountered
 
+7. **Booking Rules**:
+   - The customer must choose both the date and the time. Without them nothing is created and the assistant asks
+   - A start time without an end uses the service duration, or 60 minutes
+   - The calendar is checked again right before the event is created. A taken time is refused and the assistant offers others. Bookings of one establishment run one at a time, which relies on a single API process
+   - WhatsApp bookings invite the customer only when they gave an email. Website bookings never send invitations
+
 ## Interaction Example (Portuguese)
 
 **User**: "Gostaria de agendar um clareamento na próxima terça pela manhã. Me chamo Gustavo, meu telefone é 48996887736"

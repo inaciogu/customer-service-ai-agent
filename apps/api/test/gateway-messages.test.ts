@@ -38,7 +38,11 @@ const addUserMessage = jest.fn((_id: string, text: string) => ({
 }));
 const addAssistantMessage = jest.fn();
 jest.mock('../src/services/conversation.service', () => ({
-  getConversations: jest.fn(() => ({ addUserMessage, addAssistantMessage })),
+  getConversations: jest.fn(() => ({
+    addUserMessage,
+    addAssistantMessage,
+    restoreHistory: jest.fn(),
+  })),
 }));
 
 import router from '../src/routes/gateway-events';

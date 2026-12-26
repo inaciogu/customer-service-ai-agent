@@ -7,6 +7,17 @@ dotenv.config({ path: path.resolve(__dirname, '../../../../.env') });
 
 const defaultChatModel = 'gpt-6-luna';
 
+function isTimezone(value: string) {
+  // Intl also accepts fixed offsets, which are not IANA zones and ignore DST.
+  if (/^[+-]/.test(value)) return false;
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // Define environment variables schema
 const configSchema = z.object({
   port: z.string().transform((val) => parseInt(val, 10)),
@@ -18,6 +29,9 @@ const configSchema = z.object({
     .regex(/^[a-fA-F0-9]{64}$/)
     .optional(),
   legacyTenantId: z.string(),
+  businessTimezone: z.string().refine(isTimezone, 'Invalid IANA timezone'),
+  widgetDailyLimit: z.coerce.number().int().min(0),
+  trustProxyHops: z.coerce.number().int().min(0).max(10),
 
   openai: z.object({
     apiKey: z.string(),
@@ -64,6 +78,9 @@ const config = {
   dataDirectory: path.resolve(__dirname, '../../../../', process.env.DATA_DIRECTORY || '.data'),
   encryptionKey: process.env.INTEGRATION_ENCRYPTION_KEY || undefined,
   legacyTenantId: process.env.LEGACY_TENANT_ID || '',
+  businessTimezone: process.env.BUSINESS_TIMEZONE || 'America/Sao_Paulo',
+  widgetDailyLimit: process.env.WIDGET_DAILY_LIMIT || '500',
+  trustProxyHops: process.env.TRUST_PROXY_HOPS || '0',
 
   openai: {
     apiKey: process.env.OPENAI_API_KEY || '',

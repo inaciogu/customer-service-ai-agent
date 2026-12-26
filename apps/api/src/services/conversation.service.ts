@@ -43,6 +43,26 @@ class ConversationService {
   }
   
   /**
+   * Reload answered exchanges after a restart. Does nothing if the conversation
+   * already has messages in memory.
+   */
+  async restoreHistory(
+    userId: string,
+    load: () => Promise<Array<{ text: string; reply: string }>>,
+  ): Promise<void> {
+    const conversation = this.getOrCreateConversation(userId);
+    if (conversation.messages.length) return;
+    const exchanges = await load();
+    if (conversation.messages.length) return;
+    for (const { text, reply } of exchanges) {
+      conversation.messages.push(
+        { role: 'user', content: text },
+        { role: 'assistant', content: reply },
+      );
+    }
+  }
+
+  /**
    * Add a user message to the conversation
    * @param userId User identifier
    * @param messageText Message content

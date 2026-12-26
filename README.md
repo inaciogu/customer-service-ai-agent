@@ -85,6 +85,7 @@ The gateway delivers signed text events to `POST /api/webhooks/gateway`. The ass
 See the `docs` directory for more detailed documentation:
 
 - [Knowledge Base](docs/knowledge-base.md): Information about the knowledge base feature
+- [Website chat widget](docs/chat-widget.md): Setup, embedding, limits, privacy and troubleshooting
 
 ## Development
 

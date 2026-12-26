@@ -3,6 +3,7 @@ import config from './config/env';
 import integrations from './routes/integrations';
 import { initializeStorage } from './storage';
 import gatewayEvents from './routes/gateway-events';
+import { widgetApi, widgetPages } from './routes/widget';
 import logger from './utils/logger';
 import path from 'path';
 
@@ -23,6 +24,8 @@ const mkdirAsync = promisify(fs.mkdir);
 })();
 
 const app = express();
+// Rate limits use req.ip, so only trust the proxies actually in front of the app.
+app.set('trust proxy', config.trustProxyHops);
 
 // Middleware
 app.use(
@@ -59,6 +62,8 @@ if (messagingEnabled) {
   });
 }
 
+// Public widget API: it never reads the dashboard session.
+app.use('/api/widget', widgetApi());
 app.use('/api', integrations);
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
@@ -77,6 +82,7 @@ if (config.openai.apiKey) {
   logger.warn('Agent routes disabled until OpenAI is configured');
 }
 
+app.use(widgetPages());
 app.use(express.static(path.resolve(__dirname, '../../web/dist')));
 
 // Error handling middleware
@@ -93,6 +99,9 @@ async function start() {
     const { startGatewayWorker } = await import('./services/gateway-messages');
     await startGatewayWorker();
   }
+  // Independent of the WhatsApp gateway; does nothing until OpenAI is configured.
+  const { startWebWorker } = await import('./services/web-messages');
+  await startWebWorker();
   app.listen(PORT, () => {
     logger.info(`Server running on port ${PORT} in ${config.environment} mode`);
   });

@@ -5,6 +5,7 @@ import config from '../config/env';
 import * as storage from '../storage';
 import google, { googleCallback } from './google';
 import whatsapp from './whatsapp';
+import widgetSettings from './widget-settings';
 
 const router = Router();
 const lifetime = 8 * 60 * 60 * 1000;
@@ -180,6 +181,7 @@ router.delete('/documents/:id', async (req, res) => {
 });
 router.use('/integrations/google', google);
 router.use('/integrations/whatsapp', whatsapp);
+router.use('/integrations/widget', widgetSettings);
 router.get(
   '/auth/google/callback',
   (_req, res, next) => {

@@ -11,13 +11,37 @@ import {
   AIFunctionDefinition,
   AIFunctionCallResult
 } from '../interfaces/ai';
-import { CalendarEventRequest } from '../interfaces/calendar';
+import { BookingError, CalendarEventRequest } from '../interfaces/calendar';
 import { FunctionCallArguments } from '../interfaces/whatsapp';
 import { KnowledgeType } from '../interfaces/knowledge';
 import { getKnowledge } from './knowledge.service';
 import { getEstablishment } from '../storage';
 import logger from '../utils/logger';
 import { getCalendar } from './calendar.service';
+import {
+  businessTimezone,
+  localDate,
+  localTime,
+  localWeekday,
+  zonedTimeToUtc,
+} from '../utils/time';
+
+const maxToolRounds = 5;
+const historyLimit = 40;
+
+/**
+ * Recent history for a model call. It starts at a user message, so an assistant
+ * tool call is never separated from its result.
+ */
+export function recentHistory(messages: Message[], limit = historyLimit): Message[] {
+  if (messages.length <= limit) return messages;
+  let start = messages.findIndex(
+    (message, index) => index >= messages.length - limit && message.role === 'user',
+  );
+  // A single turn longer than the window is kept whole.
+  if (start < 0) start = messages.map((message) => message.role).lastIndexOf('user');
+  return messages.slice(Math.max(start, 0));
+}
 
 const appointmentSchema = z.strictObject({
   customerName: z.string().nullable(),
@@ -57,7 +81,7 @@ class AIService {
       
       When scheduling appointments:
       - Ask for customer's name if not provided
-      - Ask for preferred date and time
+      - Ask for preferred date and time. Never choose or guess them for the customer
       - Suggest alternative times if requested time is not available
       - Confirm all details before finalizing
       - Use the current date as reference when interpreting relative dates and times.
@@ -75,7 +99,7 @@ class AIService {
     this.functionDefinitions = [
       {
         name: 'schedule_appointment',
-        description: 'Schedule an appointment for a customer',
+        description: 'Schedule an appointment for a customer, only after they chose both the date and the time',
         parameters: {
           type: 'object',
           properties: {
@@ -101,7 +125,7 @@ class AIService {
             },
             preferredTimeSlot: {
               type: 'string',
-              description: 'Preferred time slot (e.g., "10:00-11:00")',
+              description: 'Time chosen by the customer, as "10:00-11:00", or "10:00" when the end is unknown',
             },
             duration: {
               type: 'number',
@@ -166,7 +190,7 @@ class AIService {
    * @param context Conversation context with message history
    * @returns Promise with AI response
    */
-  async processMessage(context: ConversationContext): Promise<AIResponse> {
+  async processMessage(context: ConversationContext, toolRound = 0): Promise<AIResponse> {
     try {
       logger.debug(`Processing message with ${context.messages.length} messages in history`);
       
@@ -233,11 +257,12 @@ class AIService {
       const messages: Message[] = [
         {
           role: 'system',
-          content: this.systemPrompt + `\nToday: ${new Date().toISOString().slice(0, 10)}\nEstablishment: ${establishment.name}\nEstablishment instructions: ${establishment.instructions}` + (knowledgeContext ? '\n\n' + knowledgeContext : ''),
+          content: this.systemPrompt + `\nToday: ${localDate(new Date())} (${localWeekday(new Date())}), current time ${localTime(new Date())} in ${businessTimezone()}\nEstablishment: ${establishment.name}\nEstablishment instructions: ${establishment.instructions}` + (knowledgeContext ? '\n\n' + knowledgeContext : ''),
         },
-        ...context.messages,
+        ...recentHistory(context.messages),
       ];
 
+      const lastRound = toolRound >= maxToolRounds;
       // Call OpenAI API
       logger.debug('Calling OpenAI API...');
       const response = await this.openai.chat.completions.create({
@@ -250,6 +275,7 @@ class AIService {
           type: 'function',
           function: def,
         })),
+        ...(lastRound ? { tool_choice: 'none' as const } : {}),
       });
 
       const assistantMessage = response.choices[0].message;
@@ -261,7 +287,7 @@ class AIService {
       };
 
       // Check if there's a function call
-      if (assistantMessage.tool_calls && assistantMessage.tool_calls.length > 0) {
+      if (!lastRound && assistantMessage.tool_calls && assistantMessage.tool_calls.length > 0) {
         const toolCall = assistantMessage.tool_calls[0];
         if (toolCall.type === 'function') {
           const recordToolResult = (result: unknown) => {
@@ -287,7 +313,7 @@ class AIService {
               recordToolResult(results);
               
               // Generate a new response with the knowledge base results
-              return this.processMessage(context);
+              return this.processMessage(context, toolRound + 1);
             }
             
             // For check_availability, get the actual data and add to context before returning
@@ -303,7 +329,7 @@ class AIService {
               }
               
               // Enrich function arguments with extracted information
-              const date = parsedArgs.date || extractedInfo.preferredDate || new Date().toISOString().split('T')[0];
+              const date = parsedArgs.date || extractedInfo.preferredDate || localDate(new Date());
               
               const duration = parsedArgs.duration || 60;
               
@@ -316,21 +342,24 @@ class AIService {
               // Format available slots for the AI
               let availabilityInfo = '';
               if (availableSlots.length > 0) {
-                const formattedDate = new Date(date).toLocaleDateString(extractedInfo.language === 'English' ? 'en-US' : 'pt-BR', {
+                const formattedDate = zonedTimeToUtc(date, '12:00').toLocaleDateString(extractedInfo.language === 'English' ? 'en-US' : 'pt-BR', {
                   weekday: 'long',
                   day: 'numeric',
-                  month: 'long'
+                  month: 'long',
+                  timeZone: businessTimezone()
                 });
                 
                 availabilityInfo = `Disponibilidade para ${formattedDate}:\n`;
                 availableSlots.forEach((slot, i) => {
                   const startTime = new Date(slot.startTime).toLocaleTimeString(extractedInfo.language === 'English' ? 'en-US' : 'pt-BR', {
                     hour: '2-digit',
-                    minute: '2-digit'
+                    minute: '2-digit',
+                    timeZone: businessTimezone()
                   });
                   const endTime = new Date(slot.endTime).toLocaleTimeString(extractedInfo.language === 'English' ? 'en-US' : 'pt-BR', {
                     hour: '2-digit',
-                    minute: '2-digit'
+                    minute: '2-digit',
+                    timeZone: businessTimezone()
                   });
                   availabilityInfo += `${i + 1}. ${startTime} - ${endTime}\n`;
                 });
@@ -349,11 +378,13 @@ class AIService {
                 availableSlots: availableSlots.map(slot => ({
                   startTime: new Date(slot.startTime).toLocaleTimeString(extractedInfo.language === 'English' ? 'en-US' : 'pt-BR', {
                     hour: '2-digit',
-                    minute: '2-digit'
+                    minute: '2-digit',
+                    timeZone: businessTimezone()
                   }),
                   endTime: new Date(slot.endTime).toLocaleTimeString(extractedInfo.language === 'English' ? 'en-US' : 'pt-BR', {
                     hour: '2-digit',
-                    minute: '2-digit'
+                    minute: '2-digit',
+                    timeZone: businessTimezone()
                   })
                 }))
               });
@@ -371,7 +402,7 @@ class AIService {
               });
               
               // Generate a new response with the availability results
-              return this.processMessage(context);
+              return this.processMessage(context, toolRound + 1);
             }
             
             // For schedule_appointment, process the appointment and add context
@@ -397,27 +428,26 @@ class AIService {
                 notes: parsedArgs.notes || extractedInfo.notes,
               };
               
-              // If we have time but not timeSlot, create a timeSlot
+              // A start time is enough: the calendar adds the duration.
               if (!enrichedArgs.preferredTimeSlot && extractedInfo.preferredTime) {
-                const [hours, minutes] = extractedInfo.preferredTime.split(':').map(Number);
+                enrichedArgs.preferredTimeSlot = extractedInfo.preferredTime;
                 
                 // Determine duration based on service type
-                let durationMinutes = 60;
-                if (extractedInfo.serviceType?.includes('clareamento')) {
-                  durationMinutes = 90; // 90 minutes for teeth whitening
-                } else if (extractedInfo.serviceType?.includes('limpeza')) {
-                  durationMinutes = 60; // 60 minutes for cleaning
-                } else if (extractedInfo.serviceType?.includes('consulta')) {
-                  durationMinutes = 45; // 45 minutes for regular consultation
+                if (!enrichedArgs.duration) {
+                  if (extractedInfo.serviceType?.includes('clareamento')) {
+                    enrichedArgs.duration = 90; // 90 minutes for teeth whitening
+                  } else if (extractedInfo.serviceType?.includes('limpeza')) {
+                    enrichedArgs.duration = 60; // 60 minutes for cleaning
+                  } else if (extractedInfo.serviceType?.includes('consulta')) {
+                    enrichedArgs.duration = 45; // 45 minutes for regular consultation
+                  }
                 }
-                
-                const endHour = Math.floor(hours + durationMinutes / 60) % 24;
-                const endMinute = (minutes + durationMinutes % 60) % 60;
-                
-                enrichedArgs.preferredTimeSlot = `${extractedInfo.preferredTime}-${endHour.toString().padStart(2, '0')}:${endMinute.toString().padStart(2, '0')}`;
               }
               
-              const eventRequest = this.extractCalendarEventRequest(enrichedArgs);
+              const eventRequest: CalendarEventRequest = {
+                ...this.extractCalendarEventRequest(enrichedArgs),
+                ...(context.metadata?.channel === 'web' ? { channel: 'web' as const } : {}),
+              };
               
               try {
                 // Schedule the appointment
@@ -430,17 +460,20 @@ class AIService {
                 const formattedDate = eventStartTime.toLocaleDateString(extractedInfo.language === 'English' ? 'en-US' : 'pt-BR', {
                   weekday: 'long',
                   day: 'numeric',
-                  month: 'long'
+                  month: 'long',
+                  timeZone: businessTimezone()
                 });
                 
                 const startTime = eventStartTime.toLocaleTimeString(extractedInfo.language === 'English' ? 'en-US' : 'pt-BR', {
                   hour: '2-digit',
-                  minute: '2-digit'
+                  minute: '2-digit',
+                  timeZone: businessTimezone()
                 });
                 
                 const endTime = eventEndTime.toLocaleTimeString(extractedInfo.language === 'English' ? 'en-US' : 'pt-BR', {
                   hour: '2-digit',
-                  minute: '2-digit'
+                  minute: '2-digit',
+                  timeZone: businessTimezone()
                 });
                 
                 // Add appointment result to conversation
@@ -472,8 +505,19 @@ class AIService {
                 });
                 
                 // Generate a new response with the appointment results
-                return this.processMessage(context);
+                return this.processMessage(context, toolRound + 1);
               } catch (error) {
+                if (error instanceof BookingError) {
+                  recordToolResult({ success: false, error: error.code });
+                  context.messages.push({
+                    role: 'system',
+                    content: (error.code === 'slot_unavailable'
+                      ? 'The requested time is already taken, so nothing was scheduled. Tell the customer and offer other times, using check_availability to find them.'
+                      : 'Nothing was scheduled because the date or the time is missing or invalid. Ask the customer for the date and time they prefer.')
+                      + ` Do not schedule another time until the customer chooses it. Respond in the user's detected language (${extractedInfo.language || 'same as user input'}).`
+                  });
+                  return this.processMessage(context, toolRound + 1);
+                }
                 logger.error('Error scheduling appointment:', error);
                 
                 // Add error message to conversation
@@ -493,7 +537,7 @@ class AIService {
                 });
                 
                 // Generate a new response with the error information
-                return this.processMessage(context);
+                return this.processMessage(context, toolRound + 1);
               }
             }
             
@@ -674,25 +718,14 @@ class AIService {
    * @returns Formatted calendar event request
    */
   extractCalendarEventRequest(args: FunctionCallArguments): CalendarEventRequest {
-    // Handle time slot format conversion if needed
-    let preferredDate = args.preferredDate as string | undefined;
-    let preferredTimeSlot = args.preferredTimeSlot as string | undefined;
-    
-    // If we have date and time but no time slot, create a time slot
-    if (preferredDate && !preferredTimeSlot && args.preferredTime) {
-      const time = args.preferredTime as string;
-      const [hours, minutes] = time.split(':').map(Number);
-      const endHour = (hours + 1) % 24;
-      preferredTimeSlot = `${time}-${endHour.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
-    }
-    
     return {
       customerName: args.customerName as string,
       customerEmail: args.customerEmail as string | undefined,
       customerPhone: args.customerPhone as string,
       eventType: args.eventType as string,
-      preferredDate,
-      preferredTimeSlot,
+      preferredDate: args.preferredDate as string | undefined,
+      // A start time alone is valid: the calendar adds the duration.
+      preferredTimeSlot: (args.preferredTimeSlot || args.preferredTime) as string | undefined,
       duration: args.duration as number | undefined,
       notes: args.notes as string | undefined,
     };
@@ -707,9 +740,9 @@ class AIService {
     try {
       // Get current date and time for reference
       const now = new Date();
-      const currentDate = now.toISOString().split('T')[0]; // YYYY-MM-DD format
-      const currentDay = now.toLocaleDateString('en-US', { weekday: 'long' }); // Monday, Tuesday, etc.
-      const currentTime = now.toTimeString().slice(0, 5); // HH:MM format
+      const currentDate = localDate(now); // YYYY-MM-DD format
+      const currentDay = localWeekday(now); // Monday, Tuesday, etc.
+      const currentTime = localTime(now); // HH:MM format
 
       logger.info(`Current date: ${currentDate}, current day: ${currentDay}, current time: ${currentTime}`);
       
@@ -757,14 +790,19 @@ class AIService {
             logger.warn(`Invalid date format received: ${extractedInfo.preferredDate}, converting to proper format`);
             const date = new Date(extractedInfo.preferredDate);
             if (!isNaN(date.getTime())) {
-              extractedInfo.preferredDate = date.toISOString().split('T')[0];
+              // Such strings parse as server-local time, so read the calendar day back locally.
+              extractedInfo.preferredDate = [
+                date.getFullYear(),
+                String(date.getMonth() + 1).padStart(2, '0'),
+                String(date.getDate()).padStart(2, '0'),
+              ].join('-');
             }
           }
         } catch (error) {
           logger.error('Error validating date format:', error);
         }
       }
-      logger.info('Extracted appointment info:', extractedInfo);
+      logger.info('Extracted appointment info');
       return extractedInfo;
     } catch (error) {
       logger.error('Error extracting appointment info with LLM:', error);

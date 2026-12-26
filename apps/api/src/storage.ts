@@ -71,6 +71,11 @@ const schema = `
     tenant_id TEXT NOT NULL REFERENCES establishments(id), provider TEXT NOT NULL,
     sealed ${pg ? 'BYTEA' : 'BLOB'} NOT NULL, PRIMARY KEY(tenant_id, provider)
   )${pg ? '' : ' STRICT'};
+  CREATE TABLE IF NOT EXISTS widgets (
+    id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL UNIQUE REFERENCES establishments(id),
+    enabled INTEGER NOT NULL DEFAULT 0, domains TEXT NOT NULL, title TEXT NOT NULL,
+    greeting TEXT NOT NULL, color TEXT NOT NULL
+  )${pg ? '' : ' STRICT'};
 `;
 
 let ready: Promise<void> | undefined;
@@ -269,11 +274,15 @@ export async function enqueueGatewayEvent(
     ? 'duplicate'
     : 'conflict';
 }
+// gateway_events holds two lanes. Web widget rows have a `web_` connection id;
+// substr is used because `_` is a wildcard in LIKE.
 export async function recoverGatewayEvents() {
-  await run("UPDATE gateway_events SET status='uncertain' WHERE status='processing'");
+  await run(
+    "UPDATE gateway_events SET status='uncertain' WHERE status='processing' AND substr(connection_id,1,4)<>'web_'",
+  );
 }
 const eligibleEvents = `FROM gateway_events e
-    WHERE e.status IN ('pending','ready')
+    WHERE e.status IN ('pending','ready') AND substr(e.connection_id,1,4)<>'web_'
       AND NOT EXISTS (SELECT 1 FROM gateway_events prior
         WHERE prior.tenant_id=e.tenant_id AND prior.connection_id=e.connection_id AND prior.sender=e.sender
           AND prior.rowid < e.rowid AND prior.status NOT IN ('done','failed'))`;
@@ -328,6 +337,162 @@ export async function delayGatewayEvent(id: string, nextAttempt: number) {
 export async function markGatewayEventFailed(id: string) {
   await run(
     "UPDATE gateway_events SET status='failed' WHERE id=? AND status IN ('pending','ready')",
+    id,
+  );
+}
+
+/** Answered exchanges from the last 24 hours, oldest first, for rebuilding memory. */
+export async function recentExchanges(
+  tenantId: string,
+  connectionId: string,
+  sender: string,
+  currentId: string,
+) {
+  const latest = await rows<{ text: string; reply: string }>(
+    `SELECT text,reply FROM gateway_events
+     WHERE tenant_id=? AND connection_id=? AND sender=? AND id<>?
+       AND status='done' AND reply IS NOT NULL AND created_at>?
+     ORDER BY rowid DESC LIMIT 20`,
+    tenantId,
+    connectionId,
+    sender,
+    currentId,
+    Date.now() - 24 * 60 * 60 * 1000,
+  );
+  return latest.reverse();
+}
+
+export interface WidgetSettings {
+  enabled: boolean;
+  domains: string[];
+  title: string;
+  greeting: string;
+  color: string;
+}
+export interface Widget extends WidgetSettings {
+  id: string;
+  tenant_id: string;
+}
+type WidgetRow = Omit<Widget, 'enabled' | 'domains'> & { enabled: number; domains: string };
+
+async function selectWidget(column: 'id' | 'tenant_id', value: string): Promise<Widget | undefined> {
+  const [row] = await rows<WidgetRow>(
+    `SELECT id,tenant_id,enabled,domains,title,greeting,color FROM widgets WHERE ${column}=?`,
+    value,
+  );
+  return row && { ...row, enabled: Boolean(row.enabled), domains: JSON.parse(row.domains) };
+}
+export const getWidget = (id: string) => selectWidget('id', id);
+export const getTenantWidget = (tenantId: string) => selectWidget('tenant_id', tenantId);
+export async function saveWidget(tenantId: string, settings: WidgetSettings) {
+  await run(
+    `INSERT INTO widgets(id,tenant_id,enabled,domains,title,greeting,color) VALUES(?,?,?,?,?,?,?)
+     ON CONFLICT(tenant_id) DO UPDATE SET enabled=excluded.enabled,domains=excluded.domains,
+       title=excluded.title,greeting=excluded.greeting,color=excluded.color`,
+    'web_' + randomBytes(16).toString('hex'),
+    tenantId,
+    settings.enabled ? 1 : 0,
+    JSON.stringify(settings.domains),
+    settings.title,
+    settings.greeting,
+    settings.color,
+  );
+  return (await getTenantWidget(tenantId))!;
+}
+
+/** Rows that would collide with a new web message. */
+export async function findWebMessages(key: string, id: string) {
+  return rows<{ connection_id: string; sender: string; text: string }>(
+    'SELECT connection_id,sender,text FROM gateway_events WHERE id=? OR (connection_id=? AND message_id=?)',
+    id,
+    key,
+    id,
+  );
+}
+export async function webUsage(key: string, sender: string) {
+  const [open] = await rows<{ total: number | string }>(
+    "SELECT count(*) AS total FROM gateway_events WHERE connection_id=? AND sender=? AND status IN ('pending','processing')",
+    key,
+    sender,
+  );
+  const [day] = await rows<{ total: number | string; oldest: number | string | null }>(
+    'SELECT count(*) AS total, min(created_at) AS oldest FROM gateway_events WHERE connection_id=? AND created_at>?',
+    key,
+    Date.now() - 24 * 60 * 60 * 1000,
+  );
+  return {
+    unanswered: Number(open.total),
+    daily: Number(day.total),
+    oldest: day.oldest === null ? undefined : Number(day.oldest),
+  };
+}
+export async function insertWebMessage(
+  tenantId: string,
+  key: string,
+  sender: string,
+  id: string,
+  text: string,
+) {
+  return (
+    (await run(
+      `INSERT INTO gateway_events(id,tenant_id,connection_id,message_id,sender,occurred_at,text,body,created_at)
+       VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING`,
+      id,
+      tenantId,
+      key,
+      id,
+      sender,
+      new Date().toISOString(),
+      text,
+      '',
+      Date.now(),
+    )) === 1
+  );
+}
+export async function listWebMessages(key: string, sender: string) {
+  const latest = await rows<{ id: string; text: string; reply: string | null; status: string }>(
+    `SELECT message_id AS id,text,reply,status FROM gateway_events
+     WHERE connection_id=? AND sender=? ORDER BY rowid DESC LIMIT 50`,
+    key,
+    sender,
+  );
+  return latest.reverse();
+}
+export async function recoverWebMessages() {
+  await run(
+    "UPDATE gateway_events SET status='failed' WHERE status='processing' AND substr(connection_id,1,4)='web_'",
+  );
+}
+export async function expireWebMessages(createdBefore: number) {
+  await run(
+    "UPDATE gateway_events SET status='failed' WHERE status='pending' AND substr(connection_id,1,4)='web_' AND created_at<?",
+    createdBefore,
+  );
+}
+/** The oldest unanswered message of each conversation that has none in progress. */
+export async function nextWebMessages(limit: number) {
+  return rows<QueuedGatewayEvent>(
+    `SELECT e.* FROM gateway_events e
+     WHERE e.status='pending' AND substr(e.connection_id,1,4)='web_'
+       AND NOT EXISTS (SELECT 1 FROM gateway_events prior
+         WHERE prior.tenant_id=e.tenant_id AND prior.connection_id=e.connection_id AND prior.sender=e.sender
+           AND prior.rowid < e.rowid AND prior.status NOT IN ('done','failed'))
+     ORDER BY e.rowid LIMIT ?`,
+    limit,
+  );
+}
+export async function completeWebMessage(id: string, reply: string) {
+  return (
+    (await run(
+      "UPDATE gateway_events SET status='done',reply=? WHERE id=? AND status='processing'",
+      reply,
+      id,
+    )) === 1
+  );
+}
+export async function failWebMessage(id: string) {
+  await run(
+    "UPDATE gateway_events SET status='failed' WHERE id=? AND status IN ('pending','processing')",
     id,
   );
 }
